@@ -34,3 +34,9 @@ Astro + TypeScript static-first is preferred for typed content, shared layouts a
 
 ## Validation and next work
 Run `node scripts/check-homepage.mjs`, `node --test tests/homepage-contract.test.mjs` and JS syntax checks. These do not replace browser QA. In a network-enabled checkout, capture baseline views at 320/375/390/768/1024/1440, run browser tests and profile. Then prototype Astro in a separate namespace, verify clean install/typecheck/build and parity, document final ADR, and proceed to Three.js/motion on this branch only. Do not mark unexecuted tests passed. Revert the feature commit or keep main unchanged if a review build fails. No production merge or release without explicit approval.
+
+## Increment 1 verification (CI run 46524912178)
+- Static preflight passed: 31 files, 18 pages; no empty/corrupt text files or missing local targets.
+- Node contract suite: 5 passed, 0 failed; both JS modules parse.
+- Netlify deploy preview 6b0df513321ddb5d7bda2fd4 reached ready for commit 4f7effa00ce613533d6c5ede819b76af9c5979c1, context deploy-preview: https://deploy-preview-9--teedeeedge.netlify.app. Production remains the baseline deploy.
+- Added a separate Chromium CI job to capture baseline/current screenshots at all six widths and exercise real interaction, fallback and rendering lifecycle. Its result is pending at this commit; lab timings will not be represented as field metrics.

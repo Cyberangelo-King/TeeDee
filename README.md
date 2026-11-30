@@ -4,7 +4,7 @@
 
 Branch: `feature/intelligence-in-motion`. Production baseline: `cec38e6456d036171ed1f07ff23e3a9459b37256`; Netlify production deploy `6b0d2a09e14c75ee94670d2f`. No merge or production release authorized.
 
-The first increment preserves the static Concept C build, updates Surveillance and legal identity, and corrects native WebGL lifecycle edge cases. See [execution status](docs/INTELLIGENCE-IN-MOTION.md). Run `node scripts/check-homepage.mjs` and `node --test tests/homepage-contract.test.mjs` from the repository root. The historical root Next.js scripts do not build the deployed homepage.
+The first increment preserves the static Concept C build, updates Surveillance and legal identity, and corrects native WebGL lifecycle edge cases. See [execution status](docs/INTELLIGENCE-IN-MOTION.md). Run `node scripts/check-homepage.mjs` and `node --test tests/homepage-contract.test.mjs` from the repository root. The historical root Next.js scripts do not build the deployed homepage. Browser regression: install Python Playwright 1.57.0, run `python -m playwright install chromium`, then `python tests/homepage_browser.py --site site`. CI also captures the immutable baseline and uploads screenshot/metric evidence.
 
 
 The Concept C homepage is served from [`site/`](site/). See [homepage documentation](docs/HOMEPAGE.md) for local serving, interactions, QA and Pending page scope. Netlify uses the root `netlify.toml`; the earlier Next.js source below is retained for reference and is not the live build.

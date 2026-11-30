@@ -1,0 +1,218 @@
+"""Chromium regression and screenshot capture against the actual static output.
+Usage: python tests/homepage_browser.py --baseline /path/to/old/site --site site
+No external enquiries or production requests are made.
+"""
+import argparse
+import functools
+import http.server
+import json
+import pathlib
+import threading
+from playwright.sync_api import sync_playwright, expect
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--site", default="site")
+parser.add_argument("--baseline")
+parser.add_argument("--out", default="artifacts/homepage-browser")
+args = parser.parse_args()
+out = pathlib.Path(args.out)
+out.mkdir(parents=True, exist_ok=True)
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+def serve(path):
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(pathlib.Path(path).resolve())))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server, f"http://127.0.0.1:{server.server_port}"
+
+init = """
+window.__qa = { lcp: 0, cls: 0, draws: 0 };
+for (const [type, callback] of [
+  ['largest-contentful-paint', entries => { for (const e of entries) window.__qa.lcp = e.startTime; }],
+  ['layout-shift', entries => { for (const e of entries) if (!e.hadRecentInput) window.__qa.cls += e.value; }]
+]) { try { new PerformanceObserver(l => callback(l.getEntries())).observe({type, buffered:true}); } catch {} }
+for (const ctor of [window.WebGLRenderingContext,window.WebGL2RenderingContext]) {
+  if (ctor && ctor.prototype.drawArrays) {
+    const original = ctor.prototype.drawArrays;
+    ctor.prototype.drawArrays = function(...args) { window.__qa.draws++; return original.apply(this,args); };
+  }
+}
+"""
+widths = [320, 375, 390, 768, 1024, 1440]
+results = []
+checks = 0
+
+def checked(name):
+    global checks
+    checks += 1
+    print(f"PASS {name}", flush=True)
+
+def page_for(browser, width, reduced="reduce", js=True):
+    return browser.new_page(viewport={"width": width, "height": 900 if width > 760 else 800},
+                            device_scale_factor=1, reduced_motion=reduced, java_script_enabled=js)
+
+def verify(browser, base, label, enhanced):
+    label_dir = out / label
+    label_dir.mkdir(exist_ok=True)
+    expected = "Surveillance" if enhanced else "CCTV"
+    for width in widths:
+        page = page_for(browser, width)
+        page.add_init_script(init)
+        errors, requests = [], []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("request", lambda r: requests.append(r.url))
+        page.goto(base, wait_until="load")
+        page.wait_for_function("document.documentElement.dataset.ready === '1'")
+        page.evaluate("document.fonts.ready")
+        page.wait_for_timeout(250)
+        expect(page.locator('.hero-systems [data-system="security"]')).to_have_text(expected)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"horizontal overflow at {width}"
+        assert not any(url.endswith("/scene.js") for url in requests), "3D loaded before explicit interaction"
+        page.screenshot(path=str(label_dir / f"{width}-hero.png"), animations="disabled")
+        page.locator("#scene-shell").scroll_into_view_if_needed()
+        page.screenshot(path=str(label_dir / f"{width}-poster.png"), animations="disabled")
+        page.locator("footer").scroll_into_view_if_needed()
+        page.screenshot(path=str(label_dir / f"{width}-footer.png"), animations="disabled")
+        assert not errors, errors
+        checked(f"{label}: {width}px layout, labels, deferred 3D")
+        if width in (390,1440):
+            results.append({"build": label, "width": width, **page.evaluate("""() => ({
+              lcp_ms:window.__qa.lcp, cls:window.__qa.cls,
+              nav_load_ms:performance.getEntriesByType('navigation')[0].loadEventEnd,
+              js_transfer_bytes:performance.getEntriesByType('resource').filter(r=>r.name.endsWith('.js')).reduce((s,r)=>s+r.transferSize,0)
+            })""")})
+        page.close()
+
+    page = page_for(browser, 1440, reduced="no-preference")
+    page.add_init_script(init)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(base)
+    page.wait_for_function("document.documentElement.dataset.ready === '1'")
+    page.locator('[data-tab="access"]').click()
+    expect(page.locator("#scene-context")).to_have_text("Home / Access")
+    page.locator('[data-tab="access"]').press("ArrowRight")
+    expect(page.locator("#scene-context")).to_have_text("Home / Power")
+    page.locator('[data-tab="power"]').press("Home")
+    expect(page.locator("#scene-context")).to_have_text(f"Home / {expected}")
+    page.locator('[data-property="Business"]').click()
+    expect(page.locator("#property-type")).to_have_value("Business")
+    expect(page.locator("#scene-context")).to_have_text(f"Business / {expected}")
+    checked(f"{label}: keyboard tabs and property synchronization")
+
+    page.locator("#scene-start").click()
+    expect(page.locator("#property-scene")).to_have_attribute("data-rendered", "true", timeout=15000)
+    expect(page.locator("#scene-tools")).to_be_visible()
+    for system in ("security", "access", "power"):
+        page.locator(f'[data-tab="{system}"]').click()
+        page.wait_for_timeout(1200)
+        page.locator("#scene-shell").scroll_into_view_if_needed()
+        page.locator("#scene-shell").screenshot(path=str(label_dir / f"business-{system}.png"), animations="disabled")
+    page.locator('[data-property="Home"]').click()
+    page.locator('[data-tab="security"]').click()
+    page.locator("#scene-shell").scroll_into_view_if_needed()
+    for direction in range(4):
+        if direction:
+            for _ in range(5):
+                page.locator("#rotate-right").click()
+            page.wait_for_timeout(650)
+        page.locator("#scene-shell").screenshot(path=str(label_dir / f"home-orbit-{direction}.png"), animations="disabled")
+    page.locator("#reset-scene").click()
+    page.locator("#animate-scene").click()
+    expect(page.locator("#animate-scene")).to_have_attribute("aria-pressed","true")
+    page.locator("#rotate-left").click()
+    if enhanced:
+        expect(page.locator("#animate-scene")).to_have_attribute("aria-pressed","false")
+        page.locator("#animate-scene").click()
+        page.locator("footer").scroll_into_view_if_needed()
+        page.wait_for_timeout(500)
+        draws = page.evaluate("window.__qa.draws")
+        page.wait_for_timeout(450)
+        assert page.evaluate("window.__qa.draws") == draws, "offscreen WebGL continued rendering"
+        page.locator("#scene-shell").scroll_into_view_if_needed()
+        page.emulate_media(reduced_motion="reduce")
+        expect(page.locator("#animate-scene")).to_be_disabled()
+        expect(page.locator("#animate-scene")).to_have_attribute("aria-pressed","false")
+        checked("feature: manual override, offscreen suspension, runtime reduced motion")
+    page.locator("#static-scene").click()
+    expect(page.locator(".scene-poster")).to_be_visible()
+    expect(page.locator("#property-scene")).to_be_hidden()
+    page.locator("#scene-start").click()
+    expect(page.locator("#property-scene")).to_have_attribute("data-rendered","true", timeout=15000)
+    page.locator("#static-scene").click()
+    checked(f"{label}: WebGL initialization, three systems, orbit, disposal and reopen")
+    page.locator('[data-filter="power"]').click()
+    assert page.locator(".service-row:not([hidden])").count() > 0
+    assert page.locator('.service-row:not([hidden]):not([data-category="power"])').count() == 0
+    page.locator('[data-filter="all"]').click()
+    assert page.locator(".service-row:not([hidden])").count() == 10
+    faq = page.locator(".faq-list details").first
+    faq.locator("summary").click()
+    expect(faq).to_have_attribute("open", "")
+    checked(f"{label}: filters and native FAQ")
+
+    form = page.locator("#assessment-form")
+    form.locator('button[type="submit"]').click()
+    expect(page.locator("#full-name")).to_have_attribute("aria-invalid","true")
+    page.locator("#full-name").fill("QA Test")
+    page.locator("#contact-detail").fill("qa@example.invalid")
+    page.locator("#property-location").fill("Test location")
+    page.locator("#project-details").fill("Conceptual regression test only.")
+    page.locator("#service-choice").select_option("cctv-systems")
+    form.locator('button[type="submit"]').click()
+    expect(page.locator("#enquiry-dialog")).to_be_visible()
+    expect(page.locator("#enquiry-preview")).to_contain_text("QA Test")
+    assert "wa.me/2348068999442?text=" in page.locator("#send-whatsapp").get_attribute("href")
+    page.keyboard.press("Escape")
+    expect(page.locator("#enquiry-dialog")).to_be_hidden()
+    assert not errors, errors
+    checked(f"{label}: local enquiry validation, preview and draft (not sent)")
+    page.close()
+
+    page = page_for(browser, 390)
+    page.goto(base)
+    page.locator("#menu-open").click()
+    expect(page.locator("#mobile-menu")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(page.locator("#mobile-menu")).to_be_hidden()
+    expect(page.locator("#menu-open")).to_be_focused()
+    page.close()
+    checked(f"{label}: mobile menu and focus restoration")
+
+    page = page_for(browser, 390)
+    page.route("**/scene.js", lambda route: route.abort())
+    page.goto(base)
+    page.locator("#scene-start").click()
+    expect(page.locator("#scene-status")).to_contain_text("could not load")
+    expect(page.locator(".scene-poster")).to_be_visible()
+    expect(page.locator("#scene-start")).to_be_enabled()
+    page.close()
+    checked(f"{label}: failed 3D import restores fallback")
+    page = page_for(browser, 390, js=False)
+    page.goto(base)
+    expect(page.locator(".hero-copy h1")).to_be_visible()
+    expect(page.locator("#panel-power")).to_be_visible()
+    expect(page.locator("#assessment-form button[type=submit]")).to_be_disabled()
+    page.close()
+    checked(f"{label}: no-JS progressive enhancement")
+
+servers = []
+try:
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(args=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"])
+        if args.baseline:
+            server, base = serve(args.baseline)
+            servers.append(server)
+            verify(browser, base, "baseline", False)
+        server, base = serve(args.site)
+        servers.append(server)
+        verify(browser, base, "feature", True)
+        browser.close()
+finally:
+    for server in servers:
+        server.shutdown()
+    (out / "metrics.json").write_text(json.dumps(results, indent=2))
+    print("LAB METRICS (local server, software renderer; not field CWV):", json.dumps(results), flush=True)
+print(f"{checks} browser scenario groups passed", flush=True)

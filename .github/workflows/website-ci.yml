@@ -18,3 +18,30 @@ jobs:
         run: node scripts/check-homepage.mjs
       - name: Run homepage contract regression tests
         run: node --test tests/homepage-contract.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned browser test runner
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Materialize unchanged production baseline
+        run: |
+          mkdir -p /tmp/teedee-baseline
+          git archive cec38e6456d036171ed1f07ff23e3a9459b37256 site | tar -x -C /tmp/teedee-baseline
+      - name: Compare baseline and feature in Chromium
+        run: python tests/homepage_browser.py --baseline /tmp/teedee-baseline/site --site site
+      - name: Upload screenshots and lab metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-browser-evidence
+          path: artifacts/homepage-browser
+          retention-days: 14
