@@ -1,3 +1,9 @@
+# Current deployed homepage
+
+The Concept C homepage is served from [`site/`](site/). See [homepage documentation](docs/HOMEPAGE.md) for local serving, interactions, QA and Pending page scope. Netlify uses the root `netlify.toml`; the earlier Next.js source below is retained for reference and is not the live build.
+
+---
+
 # Teedee Edge Automations LTD — Corporate Website and Website CMS
 
 The public website is the first digital delivery surface for Teedee. The current engagement extends the existing corporate website with a custom Website CMS and the infrastructure, quality and operational controls needed to run it.
