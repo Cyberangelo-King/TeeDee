@@ -98,3 +98,13 @@ The documents distinguish confirmed facts from proposals and pending company dec
 - Include tests and verification evidence.
 - Keep outstanding work visible.
 - Do not rewrite earlier entries to make the project appear smoother than it was.
+
+---
+
+## 30 November 2026 — Intelligence in Motion, increment 1
+
+I verified the GitHub main SHA and the currently published Netlify deploy match. I created the requested isolated branch. Direct shell cloning failed with DNS resolution (github.com), so I used the authenticated GitHub connector to preserve forward progress. No local full checkout, dependency installation, baseline screenshot or browser performance measurement has been verified in this increment.
+
+I corrected hero/explorer Surveillance labels, footer legal identity and Organization metadata. I also corrected source-level lifecycle defects: visibility events previously could wake an offscreen scene; auto orbit could be started under reduced motion and could compete with manual input; a pending dynamic import could attach after pagehide. Added a responsive adjustment and contract regression tests. CI now targets the actual static site, not legacy Next.js. These are source-level changes awaiting CI and browser verification.
+
+Architecture: Astro is preferred pending a reproducible proof of concept and visual/functional parity. No framework migration, Three.js rebuild, GSAP/Lenis integration, complete fence, smart door or power redesign is claimed in this commit. See docs/INTELLIGENCE-IN-MOTION.md for the gate status, baseline, risks and next actions. Production remains unchanged.

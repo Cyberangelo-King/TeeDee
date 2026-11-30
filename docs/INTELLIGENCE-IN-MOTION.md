@@ -1,0 +1,36 @@
+# Intelligence in Motion — execution status
+
+Date: 30 November 2026. Status: PARTIAL, not release ready.
+
+## Baseline / tool preflight
+- GitHub repository Cyberangelo-King/TeeDee, main SHA cec38e6456d036171ed1f07ff23e3a9459b37256, authenticated push access confirmed.
+- Netlify site teedeeedge, ID c3a8b52e-310f-4f85-b671-055d050f1151. Production deploy 6b0d2a09e14c75ee94670d2f, context production, ready, matching main SHA. No changes to site settings or DNS.
+- Netlify config publishes site/ directly, with a static preflight, headers and 404. Legacy Next.js under src/ is not production. Inventory: 18 HTML pages (homepage, 404, 16 Pending). Pending routes and assets remain untouched.
+- Node 22.16.0, npm 10.9.2, Git, Chromium and Python Playwright present in local isolated runtime, but direct GitHub clone failed (DNS). No relevant package cache found. GitHub and Netlify connectors available; no dedicated browser/Context7 MCP verified. HyperFrames GSAP guidance reviewed; no video rendering required for the interactive website. No new services provisioned.
+- Historical homepage documentation reports 47 Chromium checks and a design-gate timeout; not rerun in this increment.
+
+## Architecture decision (provisional)
+Astro + TypeScript static-first is preferred for typed content, shared layouts and selective interaction. Keep current static delivery until a reproducible migration proof of concept preserves Concept C, URLs, metadata, noindex, enquiry and accessibility. Vite/TS is the lower-migration-cost alternative, but manual page composition remains; Next.js is useful for future server functionality but is unnecessary for the present static scope; React SPA adds client rendering overhead for content pages. Current native WebGL has low payload but growing maintenance costs. Do not introduce backend/CMS or change Netlify production configuration. Gate G2 remains blocked by missing runnable checkout and dependency installation; final ADR and migration must be supported by real measurements.
+
+## Task register
+| ID | Work | State |
+|---|---|---|
+| G0 | Verify repo, deploy, branch, tools | Partial: connectors verified; local clone unavailable |
+| G1 | Baseline screenshots, browser metrics and route parity | Partial: source inventory; runtime measurements blocked |
+| P0-01 | Surveillance wording and full legal name | Source implemented; contract checks added |
+| P0-02 | Existing lifecycle defects | Source implemented; browser regression pending |
+| P0-03 | CI validates actual deployed static output | Source implemented; CI result pending |
+| G2 | Astro migration PoC, lockfile, parity | Blocked; no claims of migration |
+| P0-04 | Three.js, cameras, perimeter fence, gate, hinged door, power | Not implemented |
+| P0-05 | GSAP/ScrollTrigger/Lenis, reduced motion and scroll story | Not implemented |
+| G3/G4 | Visual, performance, accessibility, browser QA | Not passed |
+| G5 | Draft PR, non-production preview, rollback evidence | Partial; preview must be verified separately |
+
+## Defect notes
+- Store intersection state independently of tab visibility; combine both before requesting frames.
+- Cancel stale deferred imports using a generation token; restore controls on pagehide.
+- Stop automatic orbit on manual control or pointer drag; prevent auto orbit when reduced motion is active.
+- Keep the longer Surveillance labels responsive without globally renaming CCTV.
+
+## Validation and next work
+Run `node scripts/check-homepage.mjs`, `node --test tests/homepage-contract.test.mjs` and JS syntax checks. These do not replace browser QA. In a network-enabled checkout, capture baseline views at 320/375/390/768/1024/1440, run browser tests and profile. Then prototype Astro in a separate namespace, verify clean install/typecheck/build and parity, document final ADR, and proceed to Three.js/motion on this branch only. Do not mark unexecuted tests passed. Revert the feature commit or keep main unchanged if a review build fails. No production merge or release without explicit approval.
