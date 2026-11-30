@@ -111,3 +111,6 @@ Architecture: Astro is preferred pending a reproducible proof of concept and vis
 
 ### First increment verification / browser test continuation
 I checked GitHub Actions run 46524912178 and job 142223238886 logs: static preflight passed (31 files, 18 pages), 5 Node contract tests passed, 0 failed. Netlify preview deploy 6b0df513321ddb5d7bda2fd4 is ready for commit 4f7effa00ce613533d6c5ede819b76af9c5979c1; draft PR #9, no production release. To address the local DNS limitation, I added a pinned Chromium Playwright CI suite with baseline archive, responsive screenshots, real tab/3D/form/menu/fallback interactions and local lab metrics. The browser suite is not yet claimed passed; inspect the new CI run and artifacts.
+
+### Browser runner compatibility correction
+CI run 46525424203: static checks passed; browser job failed before testing because ubuntu-latest resolved to Ubuntu 26.04, unsupported by Playwright 1.57.0. I pinned only the browser job to ubuntu-24.04 and retained the same test runner and assertions. No browser test was recorded as passed from the failed run.

@@ -40,3 +40,5 @@ Run `node scripts/check-homepage.mjs`, `node --test tests/homepage-contract.test
 - Node contract suite: 5 passed, 0 failed; both JS modules parse.
 - Netlify deploy preview 6b0df513321ddb5d7bda2fd4 reached ready for commit 4f7effa00ce613533d6c5ede819b76af9c5979c1, context deploy-preview: https://deploy-preview-9--teedeeedge.netlify.app. Production remains the baseline deploy.
 - Added a separate Chromium CI job to capture baseline/current screenshots at all six widths and exercise real interaction, fallback and rendering lifecycle. Its result is pending at this commit; lab timings will not be represented as field metrics.
+
+- Browser run 46525424203 failed during Chromium installation (Ubuntu 26.04 unsupported by pinned Playwright 1.57.0). Browser job pinned to Ubuntu 24.04; rerun required, no test assertions executed in failed run.
