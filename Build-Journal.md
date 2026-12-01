@@ -117,3 +117,6 @@ CI run 46525424203: static checks passed; browser job failed before testing beca
 
 ## 1 December 2026 — Phase 1 architecture candidate
 I verified CI 46525551450 succeeded: 5 contract tests, 27 Chromium scenario groups, all six widths; screenshot artifact 15430260898. Local GitHub/npm DNS still fails, so I use authenticated GitHub changes and remote CI for dependency resolution, typecheck, build and parity. I created website/ Astro candidate, extracted existing copy into validated records, reused CSS and native 3D, and added isolated motion compatibility probe. ADR-001 remains proposed. No production change. Lockfile must be captured from CI registry resolution and committed before acceptance.
+
+### Architecture candidate CI correction
+Run 46582947600 resolved npm dependencies and completed npm ci; astro check found one error: process is not defined in the QA route's TypeScript context. Astro also excludes underscore-prefixed routes. I isolated the probe in src/qa and generate a temporary route only for the separate compatibility build, with cleanup in finally. I retrieved the exact registry-generated package-lock.json from CI, validated its JSON and recorded it in source control. Next CI uses npm ci directly. The failed typecheck was not marked passed.

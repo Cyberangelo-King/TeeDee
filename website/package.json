@@ -12,7 +12,7 @@
     "check": "npm run prepareAssets && astro check",
     "build": "npm run prepareAssets && astro build",
     "preview": "astro preview",
-    "build:compat": "npm run prepareAssets && TEEDEE_COMPATIBILITY=1 astro build"
+    "build:compat": "npm run prepareAssets && node scripts/build-compat.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",

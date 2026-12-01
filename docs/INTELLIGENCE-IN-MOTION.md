@@ -45,3 +45,5 @@ Run `node scripts/check-homepage.mjs`, `node --test tests/homepage-contract.test
 
 ## Phase 1 — 1 December 2026
 CI 46525551450 confirmed 27 browser scenario groups and 5 contract tests pass; evidence artifact 15430260898. Astro candidate implemented under website/ with shared layouts/components, collections, 18 generated routes expected, asset staging, parity and compatibility tests, proposed ADR-001. Remote CI resolves dependencies because local registry DNS fails. Acceptance pending build/typecheck/parity, committed lockfile and preview. Advanced motion and 3D not implemented.
+
+- Candidate dependency resolution succeeded on CI 46582947600: Astro 5.18.2, GSAP 3.15.1, Lenis 1.3.29, Three.js 0.180.0, TypeScript 5.9.3. Exact transitive lockfile captured. First typecheck failed on process in the QA route; probe moved to build-only route generation, clean install rerun required.
