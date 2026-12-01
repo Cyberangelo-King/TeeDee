@@ -1,0 +1,28 @@
+{
+  "name": "teedee-public-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0 <23"
+  },
+  "scripts": {
+    "prepareAssets": "node scripts/prepare-assets.mjs",
+    "dev": "npm run prepareAssets && astro dev",
+    "check": "npm run prepareAssets && astro check",
+    "build": "npm run prepareAssets && astro build",
+    "preview": "astro preview",
+    "build:compat": "npm run prepareAssets && TEEDEE_COMPATIBILITY=1 astro build"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "@types/three": "^0.180.0",
+    "typescript": "~5.9.0"
+  }
+}

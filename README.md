@@ -1,5 +1,9 @@
 # Current deployed homepage
 
+## Phase 1 — Astro migration candidate (1 December 2026)
+
+See [candidate instructions](website/README.md) and [ADR-001](docs/02-technical/ADR-001-STATIC-FIRST-ASTRO.md). Componentized Astro static output uses validated service/FAQ/Pending records. Production remains on the existing static build until gates pass. No motion or 3D redesign is claimed by the compatibility probe.
+
 ## Intelligence in Motion — first isolated increment (30 November 2026)
 
 Branch: `feature/intelligence-in-motion`. Production baseline: `cec38e6456d036171ed1f07ff23e3a9459b37256`; Netlify production deploy `6b0d2a09e14c75ee94670d2f`. No merge or production release authorized.

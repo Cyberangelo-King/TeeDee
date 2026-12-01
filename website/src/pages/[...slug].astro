@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import PendingLayout from '../layouts/PendingLayout.astro';
+export async function getStaticPaths(){
+ const pages=await getCollection('pages');
+ const services=await getCollection('services');
+ return [...pages.map(({id,data})=>({params:{slug:id},props:{title:data.title,seoTitle:data.seoTitle}})),...services.map(({id,data})=>({params:{slug:'services/'+id},props:{title:data.pageTitle,seoTitle:data.seoTitle}}))];
+}
+interface Props {title:string;seoTitle:string;}
+const {title,seoTitle}=Astro.props;
+const slug=Astro.params.slug!;
+---
+<PendingLayout {title} {seoTitle} {slug} />

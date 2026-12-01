@@ -42,3 +42,6 @@ Run `node scripts/check-homepage.mjs`, `node --test tests/homepage-contract.test
 - Added a separate Chromium CI job to capture baseline/current screenshots at all six widths and exercise real interaction, fallback and rendering lifecycle. Its result is pending at this commit; lab timings will not be represented as field metrics.
 
 - Browser run 46525424203 failed during Chromium installation (Ubuntu 26.04 unsupported by pinned Playwright 1.57.0). Browser job pinned to Ubuntu 24.04; rerun required, no test assertions executed in failed run.
+
+## Phase 1 — 1 December 2026
+CI 46525551450 confirmed 27 browser scenario groups and 5 contract tests pass; evidence artifact 15430260898. Astro candidate implemented under website/ with shared layouts/components, collections, 18 generated routes expected, asset staging, parity and compatibility tests, proposed ADR-001. Remote CI resolves dependencies because local registry DNS fails. Acceptance pending build/typecheck/parity, committed lockfile and preview. Advanced motion and 3D not implemented.

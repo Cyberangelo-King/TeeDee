@@ -1,0 +1,38 @@
+[
+  {
+    "id": "about",
+    "title": "About Teedee",
+    "seoTitle": "About Teedee — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "contact",
+    "title": "Contact",
+    "seoTitle": "Contact — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "industries",
+    "title": "Industries",
+    "seoTitle": "Industries — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "privacy",
+    "title": "Privacy",
+    "seoTitle": "Privacy — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "projects",
+    "title": "Projects",
+    "seoTitle": "Projects — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "services",
+    "title": "Services",
+    "seoTitle": "Services — Pending | Teedee",
+    "status": "pending"
+  }
+]

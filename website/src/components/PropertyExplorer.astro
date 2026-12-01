@@ -1,0 +1,21 @@
+    <section class="explore-section section" id="explore" aria-labelledby="explore-title">
+      <div class="wrap"><div class="section-heading"><div><p class="eyebrow">Your property, connected</p><h2 id="explore-title">See how it comes together.</h2></div><p>Select a system. See where it fits.<br>Start with what matters to you.</p></div>
+        <div class="explorer-grid">
+          <div class="scene-shell" id="scene-shell">
+            <img class="scene-poster" src="assets/property.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative courtyard property with solar panels, an entrance gate and security systems.">
+            <canvas id="property-scene" hidden aria-label="Interactive 3D property. Use the named controls below to change the view." role="img"></canvas>
+            <div class="scene-overlay"><span id="scene-context">Home / Surveillance</span><span class="scene-counter" id="scene-counter">01 / 03</span></div>
+            <button class="button scene-start" id="scene-start"><svg class="icon"><use href="#cube"/></svg>Explore in 3D</button>
+            <div class="scene-tools" id="scene-tools" hidden aria-label="3D view controls"><button class="icon-button" id="rotate-left" aria-label="Rotate view left"><svg class="icon rotate-180"><use href="#arrow"/></svg></button><button class="icon-button" id="rotate-right" aria-label="Rotate view right"><svg class="icon"><use href="#arrow"/></svg></button><button class="icon-button" id="reset-scene" aria-label="Reset view"><svg class="icon"><use href="#reset"/></svg></button><button class="icon-button" id="animate-scene" aria-label="Start automatic rotation" aria-pressed="false"><svg class="icon"><use href="#play"/></svg></button><button class="text-button" id="static-scene">Use image</button></div>
+            <p class="scene-status" id="scene-status" role="status"></p>
+          </div>
+          <div class="system-content">
+            <div class="system-tabs" role="tablist" aria-label="Property systems"><button id="tab-security" role="tab" aria-selected="true" aria-controls="panel-security" data-tab="security">Surveillance</button><button id="tab-access" role="tab" aria-selected="false" aria-controls="panel-access" tabindex="-1" data-tab="access">Access</button><button id="tab-power" role="tab" aria-selected="false" aria-controls="panel-power" tabindex="-1" data-tab="power">Power</button></div>
+            <div class="system-panel" id="panel-security" role="tabpanel" aria-labelledby="tab-security" tabindex="0"><p class="eyebrow">CCTV & video surveillance</p><h3>See the areas<br>that matter.</h3><p>Plan coverage for entrances, shared spaces and the areas you want to monitor.</p><div class="consideration"><span>Start with</span><p>Which areas do you need to see?</p></div><a class="text-link" href="#assessment" data-enquiry="cctv-systems">Plan a CCTV enquiry <svg class="icon"><use href="#arrow"/></svg></a></div>
+            <div class="system-panel" id="panel-access" role="tabpanel" aria-labelledby="tab-access" tabindex="0" hidden><p class="eyebrow">Gates, locks & access control</p><h3>Decide how<br>people enter.</h3><p>Explore automated gates, smart locks and access-control options for your entry points.</p><div class="consideration"><span>Start with</span><p>Who needs access, and through which entrances?</p></div><a class="text-link" href="#assessment" data-enquiry="access-control-biometrics">Plan an access enquiry <svg class="icon"><use href="#arrow"/></svg></a></div>
+            <div class="system-panel" id="panel-power" role="tabpanel" aria-labelledby="tab-power" tabindex="0" hidden><p class="eyebrow">Solar & inverter systems</p><h3>Plan around<br>your power needs.</h3><p>Consider solar and inverter systems in the context of the equipment you use.</p><div class="consideration"><span>Start with</span><p>What would you like to keep running?</p></div><a class="text-link" href="#assessment" data-enquiry="solar-and-inverter">Plan a power enquiry <svg class="icon"><use href="#arrow"/></svg></a></div>
+            <p class="scene-disclaimer">A conceptual property, not an installation plan.</p>
+          </div>
+        </div>
+      </div>
+    </section>

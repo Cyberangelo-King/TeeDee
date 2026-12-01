@@ -1,0 +1,20 @@
+---
+export function getStaticPaths(){return process.env.TEEDEE_COMPATIBILITY==='1'?[{params:{check:'motion'}}]:[];}
+---
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><title>Internal compatibility probe</title></head><body>
+<canvas id="probe" width="128" height="128"></canvas><p id="status">Pending</p>
+<script>
+import * as THREE from 'three';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+const canvas=document.querySelector<HTMLCanvasElement>('#probe')!;
+const status=document.querySelector<HTMLElement>('#status')!;
+const renderer=new THREE.WebGLRenderer({canvas});
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(45,1,.1,20);camera.position.z=4;
+const geometry=new THREE.BoxGeometry();const material=new THREE.MeshBasicMaterial({color:0xe57a2f});const cube=new THREE.Mesh(geometry,material);scene.add(cube);
+gsap.registerPlugin(ScrollTrigger);const lenis=new Lenis({autoRaf:false});const update=()=>ScrollTrigger.update();lenis.on('scroll',update);
+const tick=(time:number)=>lenis.raf(time*1000);gsap.ticker.add(tick);
+const trigger=ScrollTrigger.create({trigger:canvas,start:'top top',end:'bottom top'});
+gsap.to(cube.rotation,{y:1,duration:.1,onUpdate:()=>renderer.render(scene,camera),onComplete:()=>{trigger.kill();gsap.ticker.remove(tick);lenis.destroy();geometry.dispose();material.dispose();renderer.dispose();status.textContent='PASS';}});
+</script></body></html>
