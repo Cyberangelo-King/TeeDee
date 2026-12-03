@@ -1,0 +1,31 @@
+---
+import {listServices} from '../lib/content';
+const services=await listServices();
+---
+    <section class="services-section section wrap" id="services" aria-labelledby="services-title" data-motion-services>
+      <div class="section-heading" data-motion-reveal><h2 id="services-title">Find the system<br>you need.</h2><p>One requirement or several.<br>Begin with the right conversation.</p></div>
+      <div class="service-filters" aria-label="Filter services"><button aria-pressed="true" data-filter="all">All services</button><button aria-pressed="false" data-filter="security">Security</button><button aria-pressed="false" data-filter="power">Power</button><button aria-pressed="false" data-filter="access">Access</button><button aria-pressed="false" data-filter="connected">Connected spaces</button></div>
+      <p class="sr-only" id="filter-status" role="status"></p>
+      <div class="service-list">
+{services.map(({id,data})=><a class="service-row" href={`services/${id}/`} data-category={data.category} data-motion-service><span class="service-number">{String(data.order).padStart(2,'0')}</span><h3>{data.title}</h3><p>{data.summary}</p><svg class="icon"><use href="#arrow"/></svg></a>)}
+      </div>
+    </section>
+
+<style>
+  .service-row { isolation: isolate; position: relative; }
+  .service-row::after {
+    position: absolute; inset: 0; z-index: -1; content: ""; pointer-events: none;
+    opacity: 0; transform: scaleX(.06); transform-origin: left center;
+    background: linear-gradient(112deg, #d996611b, #d9966100 75%);
+    border-left: 2px solid #a35b36;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .25s ease;
+  }
+  .service-row:is(:hover, :focus-visible)::after { opacity: 1; transform: scaleX(1); }
+  .service-number { font-variant-numeric: tabular-nums; }
+  .service-row > .icon { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .service-row:is(:hover, :focus-visible) > .icon { transform: translateX(-4px); }
+  @media (prefers-reduced-motion: reduce) {
+    .service-row::after, .service-row > .icon { transition: none; transform: none; }
+    .service-row:is(:hover, :focus-visible) > .icon { transform: none; }
+  }
+</style>

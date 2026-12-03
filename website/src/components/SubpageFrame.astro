@@ -1,0 +1,115 @@
+---
+import SubpageArrow from './SubpageArrow.astro';
+import { isIndexCandidate, subpageDiscovery } from '../lib/discovery';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { StockPhoto } from '../data/stock-photo-map';
+interface Props {
+  slug: string;
+  title: string;
+  seoTitle: string;
+  label: string;
+  intro: string;
+  photo?: StockPhoto;
+  assessment?: string;
+  actionLabel?: string;
+}
+const { slug, title, seoTitle, label, intro, photo, assessment, actionLabel = 'Request an assessment' } = Astro.props;
+const detail = slug.startsWith('services/');
+const discovery = subpageDiscovery(slug,title,intro,photo?.src);
+const nav = [{ title:'Services', path:'/services/' }, { title:'About', path:'/about/' }, { title:'Contact', path:'/contact/' }];
+const extraNav = [{ title:'FAQ', path:'/faq/' }, { title:'Property types', path:'/industries/' }, { title:'Projects & concepts', path:'/projects/' }, { title:'Privacy', path:'/privacy/' }];
+const here = (path: string) => path === `/${slug}/` ? 'page' : undefined;
+---
+<BaseLayout title={seoTitle} indexEligible={isIndexCandidate(slug)}>
+  <Fragment slot="head">
+    <meta name="description" content={intro}>
+    <link rel="canonical" href={discovery.url}>
+    <meta property="og:title" content={seoTitle}>
+    <meta property="og:description" content={intro}>
+    <meta property="og:url" content={discovery.url}>
+    <meta property="og:type" content="website">
+    <meta property="og:image" content={discovery.image}>
+    <meta name="twitter:card" content="summary_large_image">
+    <script is:inline type="application/ld+json" set:html={discovery.json}></script>
+  </Fragment>
+  <div class="subpage">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="sub-header">
+      <div class="wrap sub-header-inner">
+        <a class="sub-brand" href="/" aria-label="Teedee Edge Automations home"><img src="/assets/logo.webp" width="184" height="94" alt="Teedee Edge Automations"></a>
+        <nav aria-label="Main navigation">
+          {nav.map(({title,path}) => <a href={path} aria-current={here(path)}>{title}</a>)}
+        </nav>
+        <a class="button sub-header-action" href="/#assessment">Request an assessment</a>
+      </div>
+    </header>
+    <main id="main">
+      <div class="sub-hero">
+        <div class="wrap">
+          <nav class="sub-crumb" aria-label="Breadcrumb">
+            <a href="/">Home</a><span aria-hidden="true">/</span>
+            {detail && <><a href="/services/">Services</a><span aria-hidden="true">/</span></>}
+            <span aria-current="page">{label}</span>
+          </nav>
+          <div class:list={['sub-hero-grid', { 'has-photo': Boolean(photo) }]}>
+            <div class="sub-hero-copy" data-motion-reveal>
+              <h1>{title}</h1>
+              <p>{intro}</p>
+              {assessment && <a class="button" href={assessment}>{actionLabel}<SubpageArrow /></a>}
+            </div>
+            {photo && <figure class="sub-photo" data-motion-frame><img data-motion-parallax src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} style={{ objectPosition: photo.position }} decoding="async" fetchpriority="high"><figcaption>{photo.label}</figcaption></figure>}
+          </div>
+        </div>
+      </div>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="sub-footer-top">
+          <div>
+            <p class="footer-name">TEEDEE<span>EDGE AUTOMATIONS LTD</span></p>
+            <p>Security. Power. Access.</p>
+          </div>
+          <nav aria-label="Footer navigation">
+            {[...nav, ...extraNav].map(({title,path})=><a href={path} aria-current={here(path)}>{title}</a>)}
+          </nav>
+          <a href="#main" class="sub-top">Back to top <SubpageArrow direction="up" /></a>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Teedee Edge Automations LTD.</p>
+          <a href="https://thewebmaven.netlify.app" target="_blank" rel="noopener noreferrer">Designed &amp; developed by <strong>The Web Maven</strong></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .subpage>.skip-link:not(:focus){clip-path:inset(50%)}
+  .sub-header{background:var(--paper);border-bottom:1px solid var(--line)}
+  .sub-header-inner{min-height:90px;display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center}
+  .sub-brand{justify-self:start}
+  .sub-brand img{width:146px;height:auto}
+  .sub-header nav,.sub-footer-top nav{display:flex;flex-wrap:wrap;gap:clamp(12px,2.5vw,36px)}
+  .sub-header nav a,.sub-footer-top nav a{min-height:44px;display:flex;align-items:center;font-size:.9rem}
+  .sub-header a[aria-current],.sub-footer-top a[aria-current]{text-decoration:underline;text-underline-offset:.4em}
+  .sub-header nav a:hover,.sub-footer-top nav a:hover{text-decoration:underline;text-underline-offset:.4em}
+  .sub-header-action{justify-self:end;white-space:nowrap}
+  .sub-hero{background:var(--ink);color:var(--paper);padding:clamp(24px,4vw,52px) 0 clamp(66px,8vw,128px)}
+  .sub-crumb{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 clamp(28px,5vw,68px);font-size:.82rem;color:#cecac2}
+  .sub-crumb a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.24em}
+  .sub-crumb [aria-current]{color:#efb574}
+  .sub-hero-grid.has-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(30px,6vw,94px);align-items:center}
+  .sub-hero h1{font-size:clamp(2.9rem,6.7vw,6.9rem);line-height:.99;font-weight:800;letter-spacing:-.074em;max-width:10.8ch;text-wrap:balance;overflow-wrap:normal}
+  .has-photo h1{font-size:clamp(2.8rem,5.3vw,5.8rem)}
+  .sub-hero-copy>p{max-width:53ch;margin-top:clamp(22px,3vw,34px);font-size:clamp(1rem,1.4vw,1.24rem);color:#e0ddd5;line-height:1.66}
+  .sub-hero-copy>.button{margin-top:32px}
+  .sub-photo{position:relative;margin:0;min-width:0;overflow:hidden;background:#262b2e}
+  .sub-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+  .sub-photo figcaption{position:absolute;z-index:1;right:12px;bottom:12px;background:#17191de8;padding:7px 11px;color:#fff;font-size:.7rem;letter-spacing:.055em}
+  .sub-footer-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:start;gap:32px;padding-bottom:32px;border-bottom:1px solid #42433e}
+  .sub-footer-top nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 12px}
+  .sub-top{padding:12px 0}
+  @media(max-width:850px){.sub-header-inner{grid-template-columns:auto 1fr;gap:10px;min-height:78px}.sub-header nav{justify-content:end}.sub-header-action{display:none}.sub-hero-grid.has-photo{grid-template-columns:1fr}.sub-hero h1{font-size:clamp(2.8rem,10vw,5.3rem)}.sub-photo img{aspect-ratio:16/10}.sub-footer-top{grid-template-columns:1fr 1fr}.sub-top{grid-column:1/-1}}
+  @media(max-width:430px){.sub-brand img{width:96px}.sub-header nav{gap:11px}.sub-header nav a{font-size:.75rem}.sub-footer-top{grid-template-columns:1fr}}
+</style>

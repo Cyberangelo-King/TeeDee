@@ -98,3 +98,40 @@ The documents distinguish confirmed facts from proposals and pending company dec
 - Include tests and verification evidence.
 - Keep outstanding work visible.
 - Do not rewrite earlier entries to make the project appear smoother than it was.
+
+---
+
+## 30 November 2026 — Intelligence in Motion, increment 1
+
+I verified the GitHub main SHA and the currently published Netlify deploy match. I created the requested isolated branch. Direct shell cloning failed with DNS resolution (github.com), so I used the authenticated GitHub connector to preserve forward progress. No local full checkout, dependency installation, baseline screenshot or browser performance measurement has been verified in this increment.
+
+I corrected hero/explorer Surveillance labels, footer legal identity and Organization metadata. I also corrected source-level lifecycle defects: visibility events previously could wake an offscreen scene; auto orbit could be started under reduced motion and could compete with manual input; a pending dynamic import could attach after pagehide. Added a responsive adjustment and contract regression tests. CI now targets the actual static site, not legacy Next.js. These are source-level changes awaiting CI and browser verification.
+
+Architecture: Astro is preferred pending a reproducible proof of concept and visual/functional parity. No framework migration, Three.js rebuild, GSAP/Lenis integration, complete fence, smart door or power redesign is claimed in this commit. See docs/INTELLIGENCE-IN-MOTION.md for the gate status, baseline, risks and next actions. Production remains unchanged.
+
+### First increment verification / browser test continuation
+I checked GitHub Actions run 46524912178 and job 142223238886 logs: static preflight passed (31 files, 18 pages), 5 Node contract tests passed, 0 failed. Netlify preview deploy 6b0df513321ddb5d7bda2fd4 is ready for commit 4f7effa00ce613533d6c5ede819b76af9c5979c1; draft PR #9, no production release. To address the local DNS limitation, I added a pinned Chromium Playwright CI suite with baseline archive, responsive screenshots, real tab/3D/form/menu/fallback interactions and local lab metrics. The browser suite is not yet claimed passed; inspect the new CI run and artifacts.
+
+### Browser runner compatibility correction
+CI run 46525424203: static checks passed; browser job failed before testing because ubuntu-latest resolved to Ubuntu 26.04, unsupported by Playwright 1.57.0. I pinned only the browser job to ubuntu-24.04 and retained the same test runner and assertions. No browser test was recorded as passed from the failed run.
+
+## 1 December 2026 — Phase 1 architecture candidate
+I verified CI 46525551450 succeeded: 5 contract tests, 27 Chromium scenario groups, all six widths; screenshot artifact 15430260898. Local GitHub/npm DNS still fails, so I use authenticated GitHub changes and remote CI for dependency resolution, typecheck, build and parity. I created website/ Astro candidate, extracted existing copy into validated records, reused CSS and native 3D, and added isolated motion compatibility probe. ADR-001 remains proposed. No production change. Lockfile must be captured from CI registry resolution and committed before acceptance.
+
+### Architecture candidate CI correction
+Run 46582947600 resolved npm dependencies and completed npm ci; astro check found one error: process is not defined in the QA route's TypeScript context. Astro also excludes underscore-prefixed routes. I isolated the probe in src/qa and generate a temporary route only for the separate compatibility build, with cleanup in finally. I retrieved the exact registry-generated package-lock.json from CI, validated its JSON and recorded it in source control. Next CI uses npm ci directly. The failed typecheck was not marked passed.
+
+## 3 December 2026 — Hosted architecture preview
+I verified CI run 46583094772 at c72552b: build, browser and astro jobs passed, including visual/semantic parity and compatibility. I checked Netlify directly: preview 6b0e5ac3b4c1a9a10c8eb0dc was canceled at change detection, while production remained 6b0d2a09e14c75ee94670d2f. I added a PR-preview-only Astro build context using the committed lockfile and existing static preflight. Production defaults, security headers and redirects were preserved. Hosted build verification remains pending; no release authorization or complete 3D redesign is claimed.
+
+### 3 December 2026 — Three.js explorer increment
+Built the conceptual home/business diorama for the isolated Astro candidate. Connected the Surveillance, Access and Power tabs to scene highlights, with a sliding gate and a hinged entry door in Access. The new renderer is loaded only on request; the poster, existing assessment flow and production deployment remain independent. Validated the locked Astro build, keyboard/touch controls, failed-import and no-WebGL fallback, and the unsent enquiry preview. See [the execution log](docs/INTELLIGENCE-IN-MOTION.md) for remaining release gates.
+
+### 3 December 2026 — interactive walkthrough and supporting pages
+Expanded the conceptual estate model with seven individually explorable cameras, separate gate/reader and lock actions, a lighting demo, progressive input and desktop/mobile affordances. Added the three-chapter Lenis/ScrollTrigger walkthrough and replaced the 16 secondary placeholders with useful draft pages. Kept all stock photos labeled and logged for clean replacement; enquiry links preselect existing service options without transmitting anything. See the [execution log](docs/INTELLIGENCE-IN-MOTION.md), [page inventory](docs/SECONDARY-PAGES.md) and [image register](docs/STOCK-PHOTO-REGISTER.md).
+
+### 3 December 2026 — expressive motion, About and Contact
+Expanded the Astro preview with GSAP ScrollTrigger and hero/subpage parallax while preserving reduced motion, native input and explicit Three.js activation. Drafted the About story, mission, vision and working principles from the supplied company profiles and discovery constraints. Added a three-step Contact planner with service prefill, local review and deliberate draft handoff; testing does not send enquiries. See [motion and contact](docs/MOTION-AND-CONTACT.md) and [company copy review](docs/COMPANY-COPY-REVIEW.md) for scope, approvals and next steps.
+
+### 2026-12-03 | FAQ, buyer education and search foundations
+Added a general FAQ hub, ten scenario-led service guides with handover checks and 30 tailored answers, plus canonical metadata, service and breadcrumb entities, and a fail-closed production indexing gate. This leaves the legacy production target unchanged. Founder inputs, project evidence, and the launch and measurement sequence are in [Search and FAQ](docs/SEARCH-AND-FAQ.md).

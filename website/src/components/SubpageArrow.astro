@@ -1,0 +1,11 @@
+---
+interface Props { direction?: 'out' | 'down' | 'up'; }
+const { direction = 'out' } = Astro.props;
+const paths = {
+  out: 'M5 15 15 5M7 5h8v8',
+  down: 'M10 3v14M5 12l5 5 5-5',
+  up: 'M10 17V3M5 8l5-5 5 5',
+};
+---
+<svg class="sub-arrow" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={paths[direction]} /></svg>
+<style>.sub-arrow{flex:none;vertical-align:middle}</style>

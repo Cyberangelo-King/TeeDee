@@ -36,3 +36,7 @@ Finish secondary pages against the existing weekly milestones, verify collaborat
 ## Design-skill gate
 
 GATE: ERROR (copy extraction and browser walk timed out). The Taste skill checker could not walk its 1440/390 views or run its separate check.mjs process; it did not produce a complete design-gate result. It was not rerun. The 47 independent Chromium browser checks and screenshot review described above completed successfully. The approved Concept C layout and supplied brand system take precedence over random palette/layout choices in the skill.
+
+## Intelligence in Motion feature branch
+
+The first isolated increment changes the explorer label to Surveillance (retaining CCTV service terminology), adds LTD to footer and structured data, and hardens existing native WebGL lifecycle controls. Run the homepage preflight and the new contract tests; the historical 47 browser checks are baseline evidence only. See [execution status](INTELLIGENCE-IN-MOTION.md). The Astro/Three.js migration remains gated, not implemented in this increment.

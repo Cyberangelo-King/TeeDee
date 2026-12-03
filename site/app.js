@@ -1,8 +1,8 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-const state = { property: 'Home', system: 'security', scene: null, loading: false, auto: false };
-const systemNames = { security: 'CCTV', access: 'Access', power: 'Power' };
+const state = { property: 'Home', system: 'security', scene: null, loading: false, auto: false, generation: 0, inView: false };
+const systemNames = { security: 'Surveillance', access: 'Access', power: 'Power' };
 const systemServices = { security: 'cctv-systems', access: 'access-control-biometrics', power: 'solar-and-inverter' };
 
 // Dialogs supply native focus trapping, Escape handling and background inertness.
@@ -47,48 +47,58 @@ function renewCanvas() {
   const previous = $('#property-scene');
   const fresh = previous.cloneNode(false);
   fresh.removeAttribute('data-rendered');
+  for (const key of ['engine','renderer','activeDevice','deviceHover','gateState','frontLock','serviceLock']) delete fresh.dataset[key];
   fresh.hidden = true;
   previous.replaceWith(fresh);
 }
+function syncSceneVisibility() { state.scene?.setVisible(state.inView && !document.hidden); }
+function stopAuto() { state.auto = false; state.scene?.setAuto(false); updateAuto(); }
 function failScene(message) {
+  state.generation++;
   $('#property-scene').hidden = true; $('.scene-poster').hidden = false;
   $('#scene-start').hidden = false; $('#scene-start').disabled = false;
   $('#scene-tools').hidden = true; $('#scene-status').textContent = message;
   state.loading = false; state.scene?.dispose(); state.scene = null; state.auto = false; renewCanvas(); updateAuto();
 }
 async function startScene() {
-  if (state.loading) return;
+  if (state.loading || state.scene) return;
+  const generation = ++state.generation;
   $('#scene-status').textContent = ''; $('#scene-start').disabled = true;
   state.loading = true;
   try {
-    const { createPropertyScene } = await import('./scene.js');
+    const useThree = $('#property-scene').dataset.tdEngine === 'three';
+    const { createPropertyScene } = useThree ? await window.loadTeedeePropertyScene() : await import('./scene.js');
+    if (generation !== state.generation) return;
     $('#property-scene').hidden = false;
-    if (!state.scene) state.scene = createPropertyScene($('#property-scene'), { onError: () => failScene('3D is unavailable on this device. The image and system descriptions remain available.'), reducedMotion: reduced.matches });
-    state.scene.setProperty(state.property); state.scene.setSystem(state.system); state.scene.render();
+    if (!state.scene) state.scene = createPropertyScene($('#property-scene'), { onError: () => failScene('3D is unavailable on this device. The image and system descriptions remain available.'), reducedMotion: reduced.matches, onManual: stopAuto });
+    state.scene.setProperty(state.property); state.scene.setSystem(state.system); state.scene.render(); syncSceneVisibility();
     $('.scene-poster').hidden = true; $('#scene-start').hidden = true; $('#scene-tools').hidden = false;
     $('#scene-start').disabled = false; state.loading = false;
     $('#rotate-left').focus({ preventScroll: true });
-  } catch (error) { failScene('3D could not load. You can still explore every system using the image and named controls.'); console.info('3D fallback:', error.message); }
+  } catch (error) { if (generation !== state.generation) return; failScene('3D could not load. You can still explore every system using the image and named controls.'); console.info('3D fallback:', error.message); }
 }
 $('#scene-start').addEventListener('click', startScene);
-$('#rotate-left').addEventListener('click', () => state.scene?.rotate(-.3));
-$('#rotate-right').addEventListener('click', () => state.scene?.rotate(.3));
-$('#reset-scene').addEventListener('click', () => state.scene?.reset());
+$('#rotate-left').addEventListener('click', () => { stopAuto(); state.scene?.rotate(-.3); });
+$('#rotate-right').addEventListener('click', () => { stopAuto(); state.scene?.rotate(.3); });
+$('#reset-scene').addEventListener('click', () => { stopAuto(); state.scene?.reset(); });
 function updateAuto() {
+  $('#animate-scene').disabled = reduced.matches;
   $('#animate-scene').setAttribute('aria-pressed', String(state.auto));
   $('#animate-scene').setAttribute('aria-label', state.auto ? 'Pause automatic rotation' : 'Start automatic rotation');
   $('#animate-scene use').setAttribute('href', state.auto ? '#pause' : '#play');
 }
-$('#animate-scene').addEventListener('click', () => { state.auto = !state.auto; state.scene?.setAuto(state.auto); updateAuto(); });
+$('#animate-scene').addEventListener('click', () => { if (reduced.matches || !state.scene) return; state.auto = !state.auto; state.scene?.setAuto(state.auto); updateAuto(); });
 $('#static-scene').addEventListener('click', () => {
+  state.generation++; state.loading = false;
   state.scene?.dispose(); state.scene = null; state.auto = false; renewCanvas(); updateAuto();
   $('#property-scene').hidden = true; $('.scene-poster').hidden = false; $('#scene-start').hidden = false; $('#scene-tools').hidden = true; $('#scene-start').focus({ preventScroll: true });
 });
-reduced.addEventListener('change', event => { state.scene?.setReducedMotion(event.matches); if (event.matches) { state.auto = false; state.scene?.setAuto(false); updateAuto(); } });
-document.addEventListener('visibilitychange', () => state.scene?.setVisible(!document.hidden));
-const sceneVisibility = new IntersectionObserver(entries => state.scene?.setVisible(entries[0].isIntersecting && !document.hidden), { threshold: .05 });
+reduced.addEventListener('change', event => { state.scene?.setReducedMotion(event.matches); if (event.matches) stopAuto(); else updateAuto(); });
+document.addEventListener('visibilitychange', syncSceneVisibility);
+const sceneVisibility = new IntersectionObserver(entries => { state.inView = entries[0].isIntersecting; syncSceneVisibility(); }, { threshold: .05 });
 sceneVisibility.observe($('#scene-shell'));
-window.addEventListener('pagehide', () => { state.scene?.dispose(); state.scene = null; state.auto = false; renewCanvas(); updateAuto(); $('.scene-poster').hidden = false; $('#scene-start').hidden = false; $('#scene-tools').hidden = true; });
+updateAuto();
+window.addEventListener('pagehide', () => { state.generation++; state.loading = false; $('#scene-start').disabled = false; state.scene?.dispose(); state.scene = null; state.auto = false; renewCanvas(); updateAuto(); $('.scene-poster').hidden = false; $('#scene-start').hidden = false; $('#scene-tools').hidden = true; });
 
 $$('[data-filter]').forEach(button => button.addEventListener('click', () => {
   const filter = button.dataset.filter; let count = 0;
@@ -99,6 +109,10 @@ $$('[data-filter]').forEach(button => button.addEventListener('click', () => {
 
 // A prepared message is never described as received or sent.
 const form = $('#assessment-form'); const enquiry = $('#enquiry-dialog'); let prepared = '';
+const requestedService = new URLSearchParams(location.search).get('service');
+if (requestedService && [...$('#service-choice').options].some(option => option.value === requestedService)) {
+  $('#service-choice').value = requestedService;
+}
 const fields = { name: $('#full-name'), contact: $('#contact-detail'), location: $('#property-location'), details: $('#project-details') };
 function validateField(key) {
   const field = fields[key]; const value = field.value.trim(); let error = '';

@@ -1,22 +1,101 @@
 name: Website CI
-
 on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, "feat/website-phase-1"]
-
+    branches: [main, "feat/website-phase-1", "feature/intelligence-in-motion"]
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
-        run: npm install
-      - name: Build website
-        run: npm run build
+      - name: Validate deployable static homepage
+        run: node scripts/check-homepage.mjs
+      - name: Run homepage contract regression tests
+        run: node --test tests/homepage-contract.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned browser test runner
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Materialize unchanged production baseline
+        run: |
+          mkdir -p /tmp/teedee-baseline
+          git archive cec38e6456d036171ed1f07ff23e3a9459b37256 site | tar -x -C /tmp/teedee-baseline
+      - name: Compare baseline and feature in Chromium
+        run: python tests/homepage_browser.py --baseline /tmp/teedee-baseline/site --site site
+      - name: Upload screenshots and lab metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-browser-evidence
+          path: artifacts/homepage-browser
+          retention-days: 14
+  astro:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install locked candidate dependencies
+        working-directory: website
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck and build static candidate
+        working-directory: website
+        run: |
+          npm run check
+          npm run build
+      - name: Validate generated route and asset inventory
+        run: node scripts/check-homepage.mjs website/dist
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser runner
+        run: |
+          python -m pip install playwright==1.57.0 pillow
+          python -m playwright install --with-deps chromium
+      - name: Test Astro candidate against existing contracts
+        run: python tests/homepage_browser.py --site website/dist --out artifacts/astro-browser
+      - name: Exercise guided contact without sending enquiries
+        run: python tests/contact-browser.py
+      - name: Check the FAQ hub and service accordions without JavaScript
+        run: python tests/faq-browser.py
+      - name: Verify preview and production discovery policy
+        run: |
+          node scripts/check-discovery.mjs
+          cd website
+          CONTEXT=production TEEDEE_PUBLIC_INDEX=1 npm run build -- --outDir /tmp/teedee-ci-index-test
+          cd ..
+          node scripts/check-discovery.mjs /tmp/teedee-ci-index-test production
+      - name: Compare visual and semantic parity
+        run: python tests/astro-parity.py
+      - name: Build and test motion compatibility probe separately
+        run: |
+          cd website && npm run build:compat && cd ..
+          python tests/astro-compat.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astro-candidate-evidence
+          path: |
+            artifacts/astro-browser
+            artifacts/astro-parity
+            artifacts/contact-browser
+            website/package-lock.json
+          retention-days: 14

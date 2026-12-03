@@ -20,3 +20,7 @@ dialog{color:var(--ink);background:var(--paper);border:0;padding:0;box-shadow:0 
 
 
 .direct-contact{display:flex;flex-direction:column;align-items:flex-start;margin-top:24px}.direct-contact a{color:var(--red);font-size:14px}.button:disabled:hover{transform:none;box-shadow:none}
+
+/* Keep the longer Surveillance label legible on narrow screens. */
+@media(max-width:760px){.system-tabs{gap:clamp(8px,4vw,24px);justify-content:space-between}.system-tabs button{min-width:0}.hero-systems i{flex-shrink:0}}
+@media(max-width:360px){.hero-systems a{font-size:12px;gap:5px}.system-tabs button{font-size:14px}}

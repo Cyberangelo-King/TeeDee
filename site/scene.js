@@ -67,7 +67,7 @@ export function createPropertyScene(canvas,options={}){
   function draw(){if(disposed)return;if(geometryDirty)build();const radius=(property==='Business'?21:19.3)*Math.max(1,1.2/(canvas.width/canvas.height));const eye=[Math.sin(yaw)*Math.cos(pitch)*radius,Math.sin(pitch)*radius,Math.cos(yaw)*Math.cos(pitch)*radius];gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(matrix,false,cameraMatrix(eye,[0,property==='Business'?1.25:.9,0],canvas.width/canvas.height));gl.drawArrays(gl.TRIANGLES,0,vertexCount);canvas.dataset.rendered='true';}
   function frame(now){raf=0;if(disposed||!visible)return;const dt=Math.min((now-last)/1000,.05)||.016;last=now;if(auto)targetYaw+=dt*.1;const t=reduced?1:1-Math.pow(.001,dt);yaw=mix(yaw,targetYaw,t);pitch=mix(pitch,targetPitch,t);const next=mix(gate,targetGate,t);if(Math.abs(next-gate)>.001){gate=next;geometryDirty=true;}draw();if(auto||Math.abs(yaw-targetYaw)>.0005||Math.abs(pitch-targetPitch)>.0005||Math.abs(gate-targetGate)>.002)request();}
   function request(){if(!raf&&visible&&!disposed)raf=requestAnimationFrame(frame);}
-  function pointerDown(e){if(e.pointerType==='mouse'&&e.button!==0)return;drag={x:e.clientX,y:e.clientY,yaw:targetYaw,pitch:targetPitch};canvas.setPointerCapture(e.pointerId);}
+  function pointerDown(e){if(e.pointerType==='mouse'&&e.button!==0)return;auto=false;options.onManual?.();drag={x:e.clientX,y:e.clientY,yaw:targetYaw,pitch:targetPitch};canvas.setPointerCapture(e.pointerId);}
   function pointerMove(e){if(!drag)return;targetYaw=drag.yaw-(e.clientX-drag.x)*.006;targetPitch=clamp(drag.pitch+(e.clientY-drag.y)*.003,.28,.95);request();}
   const pointerUp=()=>{drag=null;};
   const lost=e=>{e.preventDefault();options.onError?.();};
@@ -77,7 +77,7 @@ export function createPropertyScene(canvas,options={}){
     setSystem(value){system=value;targetGate=value==='access'?1:0;if(reduced)gate=targetGate;geometryDirty=true;request();},
     setProperty(value){property=value;geometryDirty=true;request();},
     rotate(delta){targetYaw+=delta;request();},reset(){targetYaw=.56;targetPitch=.52;request();},
-    setAuto(value){auto=value;request();},setVisible(value){visible=value;if(value)request();else if(raf){cancelAnimationFrame(raf);raf=0;}},
+    setAuto(value){auto=Boolean(value)&&!reduced;request();},setVisible(value){visible=value;last=0;if(value)request();else if(raf){cancelAnimationFrame(raf);raf=0;}},
     setReducedMotion(value){reduced=value;if(value){auto=false;yaw=targetYaw;pitch=targetPitch;gate=targetGate;geometryDirty=true;}request();},
     render(){resize();draw();},
     dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(raf);observer.disconnect();canvas.removeEventListener('pointerdown',pointerDown);canvas.removeEventListener('pointermove',pointerMove);canvas.removeEventListener('pointerup',pointerUp);canvas.removeEventListener('pointercancel',pointerUp);canvas.removeEventListener('webglcontextlost',lost);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vertex);gl.deleteShader(fragment);gl.getExtension('WEBGL_lose_context')?.loseContext();}

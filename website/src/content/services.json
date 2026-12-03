@@ -1,0 +1,112 @@
+[
+  {
+    "id": "cctv-systems",
+    "category": "security",
+    "order": 1,
+    "title": "CCTV & video surveillance",
+    "summary": "Camera coverage for your property.",
+    "enquiryTitle": "CCTV & video surveillance",
+    "pageTitle": "CCTV & video surveillance",
+    "seoTitle": "CCTV & video surveillance — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "solar-and-inverter",
+    "category": "power",
+    "order": 2,
+    "title": "Solar & inverter systems",
+    "summary": "Power planned around your equipment.",
+    "enquiryTitle": "Solar & inverter systems",
+    "pageTitle": "Solar & inverter systems",
+    "seoTitle": "Solar & inverter systems — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "access-control-biometrics",
+    "category": "access",
+    "order": 3,
+    "title": "Access control & biometrics",
+    "summary": "Manage entry to your spaces.",
+    "enquiryTitle": "Access control & biometrics",
+    "pageTitle": "Access control & biometrics",
+    "seoTitle": "Access control & biometrics — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "fire-burglar-alarm",
+    "category": "security",
+    "order": 4,
+    "title": "Fire & burglar alarms",
+    "summary": "Detection and alert systems.",
+    "enquiryTitle": "Fire & burglar alarms",
+    "pageTitle": "Fire & burglar alarms",
+    "seoTitle": "Fire & burglar alarms — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "electric-fencing-wiring",
+    "category": "security",
+    "order": 5,
+    "title": "Electrical wiring & fencing",
+    "summary": "Electrical and perimeter requirements.",
+    "enquiryTitle": "Electrical wiring & fencing",
+    "pageTitle": "Electrical wiring & fencing",
+    "seoTitle": "Electrical wiring & fencing — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "automated-gates",
+    "category": "access",
+    "order": 6,
+    "title": "Automated gate systems",
+    "summary": "Controlled arrival and departure.",
+    "enquiryTitle": "Automated gates",
+    "pageTitle": "Automated gate systems",
+    "seoTitle": "Automated gate systems — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "smart-locks",
+    "category": "access",
+    "order": 7,
+    "title": "Smart & hotel door locks",
+    "summary": "Access at the individual door.",
+    "enquiryTitle": "Smart locks",
+    "pageTitle": "Smart & hotel door locks",
+    "seoTitle": "Smart & hotel door locks — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "intercoms-networking",
+    "category": "connected",
+    "order": 8,
+    "title": "Networking & intercoms",
+    "summary": "Connect people, devices and entry points.",
+    "enquiryTitle": "Networking & intercoms",
+    "pageTitle": "Networking & intercoms",
+    "seoTitle": "Networking & intercoms — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "building-automation",
+    "category": "connected",
+    "order": 9,
+    "title": "Smart homes & automation",
+    "summary": "Consider your building's controls together.",
+    "enquiryTitle": "Building automation",
+    "pageTitle": "Building automation",
+    "seoTitle": "Building automation — Pending | Teedee",
+    "status": "pending"
+  },
+  {
+    "id": "training",
+    "category": "connected",
+    "order": 10,
+    "title": "Technical training",
+    "summary": "Discuss your practical learning needs.",
+    "enquiryTitle": "Technical training",
+    "pageTitle": "Technical training",
+    "seoTitle": "Technical training — Pending | Teedee",
+    "status": "pending"
+  }
+]

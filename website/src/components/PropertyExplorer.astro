@@ -1,0 +1,72 @@
+    <section class="explore-section section" id="explore" aria-labelledby="explore-title">
+      <div class="wrap"><div class="section-heading"><div><p class="eyebrow">Your property, connected</p><h2 id="explore-title">See how it comes together.</h2></div><p>Select a system. See where it fits.<br>Start with what matters to you.</p></div>
+        <div class="explorer-grid">
+          <div class="scene-workbench"><div class="scene-shell" id="scene-shell">
+            <img class="scene-poster" src="assets/property.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustrative courtyard property with solar panels, an entrance gate and security systems.">
+            <canvas id="property-scene" data-td-engine="three" hidden aria-label="Interactive 3D property. Use the named controls below to change the view." role="img"></canvas>
+            <div class="scene-overlay"><span id="scene-context">Home / Surveillance</span><span class="scene-counter" id="scene-counter">01 / 03</span></div>
+            <button class="button scene-start" id="scene-start"><svg class="icon"><use href="#cube"/></svg>Explore in 3D</button>
+            <div class="scene-tools" id="scene-tools" hidden aria-label="3D view controls"><button class="icon-button" id="rotate-left" aria-label="Rotate view left"><svg class="icon rotate-180"><use href="#arrow"/></svg></button><button class="icon-button" id="rotate-right" aria-label="Rotate view right"><svg class="icon"><use href="#arrow"/></svg></button><button class="icon-button" id="reset-scene" aria-label="Reset view"><svg class="icon"><use href="#reset"/></svg></button><button class="icon-button" id="animate-scene" aria-label="Start automatic rotation" aria-pressed="false"><svg class="icon"><use href="#play"/></svg></button><button class="text-button" id="static-scene">Use image</button></div>
+            <div class="property-pins" data-hotspot-layer></div>
+            <p class="scene-status" id="scene-status" role="status"></p>
+          </div>
+          <div class="device-deck" data-hotspot-deck hidden>
+            <div class="device-intro"><p>Interactive model</p><span>Choose a feature, or tap a device or pin on the model.</span></div>
+            <div class="device-list" data-hotspot-list role="group" aria-label="Features in this system"></div>
+            <div class="device-detail">
+              <div aria-live="polite"><h3 data-hotspot-title>Choose a feature</h3><p data-hotspot-copy></p></div>
+              <div class="device-actions"><button type="button" data-hotspot-action hidden></button><a href="#scene-shell">Back to the model ↑</a></div>
+            </div>
+          </div></div>
+          <div class="system-content">
+            <div class="system-tabs" role="tablist" aria-label="Property systems"><button id="tab-security" role="tab" aria-selected="true" aria-controls="panel-security" data-tab="security">Surveillance</button><button id="tab-access" role="tab" aria-selected="false" aria-controls="panel-access" tabindex="-1" data-tab="access">Access</button><button id="tab-power" role="tab" aria-selected="false" aria-controls="panel-power" tabindex="-1" data-tab="power">Power</button></div>
+            <div class="system-panel" id="panel-security" role="tabpanel" aria-labelledby="tab-security" tabindex="0"><p class="eyebrow">CCTV & video surveillance</p><h3>See the areas<br>that matter.</h3><p>Plan coverage for entrances, shared spaces and the areas you want to monitor.</p><div class="consideration"><span>Start with</span><p>Which areas do you need to see?</p></div><a class="text-link" href="#assessment" data-enquiry="cctv-systems">Plan a CCTV enquiry <svg class="icon"><use href="#arrow"/></svg></a></div>
+            <div class="system-panel" id="panel-access" role="tabpanel" aria-labelledby="tab-access" tabindex="0" hidden><p class="eyebrow">Gates, locks & access control</p><h3>Decide how<br>people enter.</h3><p>Explore automated gates, smart locks and access-control options for your entry points.</p><div class="consideration"><span>Start with</span><p>Who needs access, and through which entrances?</p></div><a class="text-link" href="#assessment" data-enquiry="access-control-biometrics">Plan an access enquiry <svg class="icon"><use href="#arrow"/></svg></a></div>
+            <div class="system-panel" id="panel-power" role="tabpanel" aria-labelledby="tab-power" tabindex="0" hidden><p class="eyebrow">Solar & inverter systems</p><h3>Plan around<br>your power needs.</h3><p>Consider solar and inverter systems in the context of the equipment you use.</p><div class="consideration"><span>Start with</span><p>What would you like to keep running?</p></div><a class="text-link" href="#assessment" data-enquiry="solar-and-inverter">Plan a power enquiry <svg class="icon"><use href="#arrow"/></svg></a></div>
+            <p class="scene-disclaimer">A conceptual property, not an installation plan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<script>
+  const host = window as Window & {
+    loadTeedeePropertyScene?: () => Promise<typeof import('../client/property-scene-three')>;
+  };
+  host.loadTeedeePropertyScene = () => import('../client/property-scene-three');
+</script>
+
+<style>
+  .scene-workbench {min-width:0}
+  .property-pins {position:absolute;inset:0;pointer-events:none;z-index:1}
+  .property-pins :global(.property-pin) {position:absolute;top:0;left:0;pointer-events:auto;width:32px;height:32px;display:grid;place-items:center;
+    border:1px solid #fff9;border-radius:50%;color:#fff;background:#20262cf0;font:700 10px/1 system-ui;box-shadow:0 3px 10px #0009;
+    transition:background-color .2s,border-color .2s,box-shadow .2s}
+  .property-pins :global(.property-pin[data-selected=true]),.property-pins :global(.property-pin:hover) {z-index:2;background:#f0ae74;color:#1e1711;border-color:#f4c098;box-shadow:0 0 0 4px #f4a76d49,0 3px 10px #0007}
+  .property-pins :global(.property-pin span) {position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);opacity:0;visibility:hidden;pointer-events:none;
+    background:#101316f5;color:#fff;border:1px solid #fff2;padding:7px 9px;border-radius:4px;white-space:nowrap;transition:transform .2s,opacity .2s}
+  @media(hover:hover) {.property-pins :global(.property-pin:hover span) {visibility:visible;opacity:1;transform:translateX(-50%)}}
+  .device-deck {padding:clamp(14px,2.3vw,22px);background:#20242a;border:1px solid #ffffff24;border-top:0;color:#eeebe5}
+  .device-intro {display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:baseline;margin-bottom:11px}
+  .device-intro p {margin:0;color:#f3ae78;text-transform:uppercase;font-weight:750;font-size:11px;letter-spacing:.12em}
+  .device-intro span {font-size:12px;color:#bfc3c5}
+  .device-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .device-list :global(button),.device-detail button {min-height:44px;border:1px solid #ffffff2b;border-radius:4px;background:#2a3037;color:#f8f3eb;text-align:left;
+    font:inherit;font-size:12px;font-weight:650;padding:7px 9px;transition:background .2s,border-color .2s,color .2s}
+  .device-list :global(button span) {font:700 10px/1 ui-monospace,monospace;color:#f1b182;margin-right:7px}
+  .device-list :global(button:hover),.device-list :global(button:focus-visible) {background:#353b42;border-color:#e1a575}
+  .device-list :global(button[aria-pressed=true]) {background:#503a2d;border-color:#efab78}
+  .device-list :global(button:focus-visible),.device-detail button:focus-visible {outline:2px solid #f5c294;outline-offset:2px}
+  .device-detail {display:grid;gap:10px;border-top:1px solid #ffffff21;margin-top:13px;padding-top:12px}
+  .device-detail h3 {font-size:15px;margin:0 0 4px;color:#fff}
+  .device-detail p {font-size:13px;color:#cdd0ce;margin:0;line-height:1.45}
+  .device-actions {display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+  .device-actions a {min-height:44px;display:inline-flex;align-items:center;font-size:12px;color:#f5c49b;text-decoration:underline;text-underline-offset:3px}
+  .device-detail button {justify-self:start;background:#efae78;color:#20160d;padding-inline:13px}
+  .device-detail button:hover {background:#ffd1a8}
+  #property-scene[data-device-hover=true] {cursor:pointer}
+  .scene-workbench :global(.scene-tools),.scene-workbench :global(.scene-status) {z-index:2}
+  .scene-workbench :global([hidden]) {display:none!important}
+  @media(pointer:coarse) {.property-pins :global(.property-pin) {width:37px;height:37px}}
+  @media(prefers-reduced-motion:reduce) {.scene-workbench :global(*) {transition:none!important}}
+</style>

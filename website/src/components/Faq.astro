@@ -1,0 +1,8 @@
+---
+import {listFaqs} from '../lib/content';
+const faqs=await listFaqs();
+---
+    <section class="faq-section section wrap" id="faq" aria-labelledby="faq-title"><div class="faq-grid"><h2 id="faq-title">Before you enquire.</h2><div class="faq-list">
+{faqs.map(({data})=><details><summary>{data.question}<svg class="icon"><use href="#plus"/></svg></summary><div><p>{data.answer}</p></div></details>)}
+    <p><a class="text-link" href="/faq/" data-preview-navigation>See all FAQs and service answers <span aria-hidden="true">↗</span></a></p>
+    </div></div></section>

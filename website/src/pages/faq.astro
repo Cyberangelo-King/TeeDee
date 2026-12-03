@@ -1,0 +1,29 @@
+---
+import SubpageFrame from '../components/SubpageFrame.astro';
+import AnswerList from '../components/AnswerList.astro';
+import { listFaqs } from '../lib/content';
+import { getCollection } from 'astro:content';
+const faqs = (await listFaqs()).map(item=>item.data);
+const services = (await getCollection('services')).sort((a,b)=>a.data.order-b.data.order);
+const intro = 'Find out what to include in an enquiry, how installation quotes are scoped and what to ask before choosing a security, power or access system.';
+---
+<SubpageFrame slug="faq" title="Frequently asked questions" label="FAQ" {intro} seoTitle="Frequently Asked Questions | Teedee Edge Automations" assessment="/contact/#contact-planner" actionLabel="Ask your own question">
+  <div class="wrap faq-hub">
+    <AnswerList id="general-faq" title="Planning an installation" items={faqs} />
+    <nav aria-labelledby="faq-by-service">
+      <p class="eyebrow">Go straight to the answer</p>
+      <h2 id="faq-by-service">Questions by service</h2>
+      <ul>{services.map(({id,data})=><li><a href={'/services/'+id+'/#service-faq'}>{data.pageTitle} <span aria-hidden="true">↗</span></a></li>)}</ul>
+    </nav>
+  </div>
+</SubpageFrame>
+<style>
+  .faq-hub{padding-block:clamp(54px,8vw,104px);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,6vw,90px)}
+  .faq-hub nav{background:#e9e4dc;padding:clamp(20px,3vw,36px);align-self:start}
+  .faq-hub nav h2{font-size:clamp(1.55rem,3vw,2.45rem);letter-spacing:-.05em}
+  .faq-hub ul{list-style:none;padding:0;margin:20px 0 0}
+  .faq-hub li+li{border-top:1px solid var(--line)}
+  .faq-hub li a{display:flex;min-height:44px;align-items:center;justify-content:space-between;gap:10px;text-decoration:underline;text-underline-offset:.23em}
+  .faq-hub a:hover{color:#93382a}
+  @media(max-width:740px){.faq-hub{grid-template-columns:1fr}}
+</style>

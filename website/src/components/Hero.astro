@@ -1,0 +1,36 @@
+    <section class="hero" aria-labelledby="hero-title" data-motion-hero>
+      <picture class="hero-image"><source media="(max-width:760px)" srcset="assets/arrival-phone.webp"><img src="assets/arrival-wide.webp" width="1536" height="864" fetchpriority="high" alt="An illustrative entrance at dusk, with warm pathway lighting, a security camera and access reader."></picture>
+      <div class="hero-shade"></div>
+      <div class="hero-scan" data-motion-scan aria-hidden="true"></div>
+      <div class="wrap hero-layout">
+        <div class="hero-copy" data-enter><h1 id="hero-title" data-motion-headline>Security for the<br>way you live.</h1><p>Plan security, power and access<br class="desktop-break"> around your property.</p><a class="button" href="#assessment">Request an assessment</a></div>
+        <div class="hero-bottom" data-motion-rail>
+          <div class="property-switch" aria-label="Property type"><button type="button" data-property="Home" aria-pressed="true">Home</button><button type="button" data-property="Business" aria-pressed="false">Business</button></div>
+          <div class="hero-systems" aria-label="Explore a system"><a href="#explore" data-system="security"><i></i>Surveillance</a><a href="#explore" data-system="access"><i></i>Access</a><a href="#explore" data-system="power"><i></i>Power</a></div>
+        </div>
+      </div><span class="illustration-label">Illustrative concept</span>
+    </section>
+
+<style>
+  /* The enhanced candidate owns its entrance timing; no-JS uses a static hero. */
+  .hero-image img, .hero-copy, .hero-bottom { animation: none; }
+  .hero-scan {
+    position: absolute; z-index: -1; inset: 0; pointer-events: none;
+    opacity: 0; mix-blend-mode: screen;
+    background: linear-gradient(117deg, transparent 19%, #e9a4691c 45%, #ffdda944 49%, transparent 58%);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 12px; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(#fff4,#fff4) top left/34px 1px,
+      linear-gradient(#fff4,#fff4) top left/1px 34px,
+      linear-gradient(#fff4,#fff4) top right/34px 1px,
+      linear-gradient(#fff4,#fff4) top right/1px 34px,
+      linear-gradient(#fff4,#fff4) bottom left/34px 1px,
+      linear-gradient(#fff4,#fff4) bottom left/1px 34px,
+      linear-gradient(#fff4,#fff4) bottom right/34px 1px,
+      linear-gradient(#fff4,#fff4) bottom right/1px 34px;
+    background-repeat: no-repeat;
+  }
+  @media (max-width:760px) { .hero::after { inset: 8px; opacity: .7; } }
+</style>

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "faq-1",
+    "order": 1,
+    "question": "What should I include in an assessment request?",
+    "answer": "Share your property type, location, the service or problem you want to discuss, and your preferred contact method. You can enquire even if you have not chosen specific equipment."
+  },
+  {
+    "id": "faq-2",
+    "order": 2,
+    "question": "Can I discuss several systems in one enquiry?",
+    "answer": "Yes. List the security, power, access or connectivity needs you want to discuss together. The proposed scope and compatibility still need assessment."
+  },
+  {
+    "id": "faq-3",
+    "order": 3,
+    "question": "Which services can I enquire about?",
+    "answer": "CCTV, solar and inverter systems, access control, alarms, electrical wiring and fencing, automated gates, smart locks, networking and intercoms, building automation and technical training. Confirm the scope you need when enquiring."
+  },
+  {
+    "id": "faq-4",
+    "order": 4,
+    "question": "What information helps with an existing system?",
+    "answer": "Include the equipment brand and model if known, what currently works, and what you want to improve. Do not submit passwords, access codes or private camera feeds."
+  },
+  {
+    "id": "faq-5",
+    "order": 5,
+    "question": "Can the website provide a final installation price?",
+    "answer": "A final quotation needs a defined equipment and installation scope. This enquiry planner does not calculate a binding price."
+  },
+  {
+    "id": "faq-6",
+    "order": 6,
+    "question": "Does a request confirm an appointment?",
+    "answer": "No. A request starts a conversation. An appointment is confirmed separately after the details have been agreed."
+  },
+  {
+    "id": "faq-7",
+    "order": 7,
+    "question": "Can I keep control of the system after installation?",
+    "answer": "Ask who will manage users and routine settings, which controls stay available during an outage, and what you will be shown at handover. The answers depend on the equipment and agreement for your property."
+  },
+  {
+    "id": "faq-8",
+    "order": 8,
+    "question": "How do we know the installation meets our needs?",
+    "answer": "Agree what the system should do before installation, then review those agreed behaviours at handover. For example, try viewing an event, controlling the right entrance or running the equipment you chose to back up."
+  }
+]
