@@ -132,3 +132,6 @@ Expanded the conceptual estate model with seven individually explorable cameras,
 
 ### 3 December 2026 — expressive motion, About and Contact
 Expanded the Astro preview with GSAP ScrollTrigger and hero/subpage parallax while preserving reduced motion, native input and explicit Three.js activation. Drafted the About story, mission, vision and working principles from the supplied company profiles and discovery constraints. Added a three-step Contact planner with service prefill, local review and deliberate draft handoff; testing does not send enquiries. See [motion and contact](docs/MOTION-AND-CONTACT.md) and [company copy review](docs/COMPANY-COPY-REVIEW.md) for scope, approvals and next steps.
+
+### 2026-12-03 | FAQ, buyer education and search foundations
+Added a general FAQ hub, ten scenario-led service guides with handover checks and 30 tailored answers, plus canonical metadata, service and breadcrumb entities, and a fail-closed production indexing gate. This leaves the legacy production target unchanged. Founder inputs, project evidence, and the launch and measurement sequence are in [Search and FAQ](docs/SEARCH-AND-FAQ.md).

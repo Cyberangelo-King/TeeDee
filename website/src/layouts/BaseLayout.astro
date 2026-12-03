@@ -1,14 +1,15 @@
 ---
 import MotionExperience from "../components/MotionExperience.astro";
-interface Props { title: string; home?: boolean; missing?: boolean; prefix?: string; }
-const {title,home=false,missing=false,prefix='/'}=Astro.props;
+import { launchIndexing } from '../lib/discovery';
+interface Props { title: string; home?: boolean; missing?: boolean; prefix?: string; indexEligible?: boolean; }
+const {title,home=false,missing=false,prefix='/',indexEligible=false}=Astro.props;
 ---
 <!doctype html>
 <html lang="en" data-type={home?'service':undefined}>
 <head>
 <meta charset="utf-8"><meta name="viewport" content={home?'width=device-width, initial-scale=1, viewport-fit=cover':'width=device-width,initial-scale=1'}>
 <title>{title}</title>
-{!home && <meta name="robots" content="noindex,nofollow">}
+<meta name="robots" content={launchIndexing && !missing && (home || indexEligible) ? "index, follow" : "noindex,nofollow"}>
 {!home && !missing && <link rel="icon" href={prefix+'assets/logo.webp'}>}
 {!home && !missing && <link rel="stylesheet" href={prefix+'fonts.css'}>}
 {!home && <link rel="stylesheet" href={prefix+'styles.css'}>}

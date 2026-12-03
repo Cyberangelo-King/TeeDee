@@ -16,6 +16,9 @@
   command = "npm ci --include=dev --no-audit --no-fund && npm run check && npm run build && node ../scripts/check-homepage.mjs dist"
   ignore = "exit 1"
 
+[context.deploy-preview.environment]
+  TEEDEE_PUBLIC_INDEX = "0"
+
 [[headers]]
   for = "/*"
   [headers.values]

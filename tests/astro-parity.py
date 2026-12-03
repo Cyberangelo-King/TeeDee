@@ -12,7 +12,7 @@ def serve(root):
     return f"http://127.0.0.1:{s.server_port}"
 old,new=serve("site"),serve("website/dist")
 paths=sorted(str(p.relative_to("site")) for p in pathlib.Path("site").rglob("*.html"))
-assert paths==sorted(str(p.relative_to("website/dist")) for p in pathlib.Path("website/dist").rglob("*.html")), "route inventory mismatch"
+assert set(paths) | {"faq/index.html"} == {str(p.relative_to("website/dist")) for p in pathlib.Path("website/dist").rglob("*.html")}, "route inventory mismatch"
 results=[]
 try:
     with sync_playwright() as pw:
@@ -53,6 +53,13 @@ try:
                     }"""))
                 page.close()
             if values:
+                if route == "index.html":
+                    # The draft deliberately removes FAQ rich-result markup and blocks indexing.
+                    assert values[1].pop("robots") == "noindex,nofollow"
+                    values[0].pop("robots")
+                    graph = values[1].pop("graph")[0]["@graph"]
+                    assert {node["@type"] for node in graph} == {"Organization", "WebSite"}
+                    values[0].pop("graph")
                 assert values[0]==values[1], f"semantic parity failure {route}: {values[0]} != {values[1]}"
             print("PASS route",route,flush=True)
         for width in (320,375,390,768,1024,1440):

@@ -1,4 +1,6 @@
 ---
+import AnswerList from '../components/AnswerList.astro';
+import { serviceGuides } from '../data/service-guides';
 import SubpageArrow from '../components/SubpageArrow.astro';
 import AboutCompany from '../components/AboutCompany.astro';
 import ContactPlanner from '../components/ContactPlanner.astro';
@@ -21,6 +23,8 @@ interface Props { label: string; serviceId: string | null; serviceIndex: Service
 const { label, serviceId, serviceIndex } = Astro.props;
 const slug = Astro.params.slug!;
 const service = serviceId ? serviceStories[serviceId] : undefined;
+const guide = serviceId ? serviceGuides[serviceId] : undefined;
+if (serviceId && !guide) throw new Error("Missing service guide for " + serviceId);
 const page = pageStories[slug];
 if (!service && !page) throw new Error('Missing preview content for '+slug);
 const title = service ? label : page.title;
@@ -49,6 +53,15 @@ const linksFor = (ids:string[]) => ids.flatMap(id => serviceIndex.filter(item =>
 const heroAction = slug === 'privacy' || slug === 'services' ? undefined : slug === 'projects' ? '/#explore' : slug === 'contact' ? '#contact-planner' : assessment;
 ---
 <SubpageFrame {slug} {title} {intro} label={service ? label : page.label} seoTitle={label+' | Teedee Edge Automations'} {photo} assessment={heroAction} actionLabel={slug === 'projects' ? 'Explore the property concept' : slug === 'contact' ? 'Plan an enquiry' : serviceId === 'training' ? 'Ask about technical training' : 'Request an assessment'}>
+  {guide && <section class="sub-guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <p class="eyebrow">A planning example</p>
+      <div class="guide-grid">
+        <div><h2 id="guide-title">{guide.title}</h2><p>{guide.story}</p><a class="sub-inline" href="#service-faq">Jump to common questions <SubpageArrow direction="down" /></a></div>
+        <div><h3>What to understand</h3><p>{guide.lesson}</p><h3>What to check at handover</h3><p>{guide.handover}</p></div>
+      </div>
+    </div>
+  </section>}
   {service && (
     <section class="sub-section">
       <div class="wrap">
@@ -57,6 +70,7 @@ const heroAction = slug === 'privacy' || slug === 'services' ? undefined : slug 
           {service.considerations.map(({title,text},index) => <li><span aria-hidden="true">0{index+1}</span><h3>{title}</h3><p>{text}</p></li>)}
         </ol>
         <div class="sub-callout"><div><h3>What to tell us</h3><p>{service.prepare}</p></div><a class="button" href={assessment}>{serviceId === 'training' ? 'Prepare a training enquiry' : 'Prepare an enquiry'} <SubpageArrow /></a></div>
+        {guide && <div class="service-answers"><AnswerList id="service-faq" title={label+" FAQs"} items={guide.faq.map(([question,answer])=>({question,answer}))} /><a class="sub-inline" href="/faq/">See the general FAQ <SubpageArrow /></a></div>}
         <div class="sub-related"><h2>Often considered alongside</h2><ul class="sub-links">{linksFor(service.related).map(item => <li><a href={'/services/'+item.id+'/'}>{item.title} <SubpageArrow /></a></li>)}</ul><a class="sub-inline" href="/services/">Browse all services <SubpageArrow /></a></div>
       </div>
     </section>
@@ -91,6 +105,15 @@ const heroAction = slug === 'privacy' || slug === 'services' ? undefined : slug 
 </SubpageFrame>
 
 <style>
+  .sub-guide{padding:clamp(48px,7vw,100px) 0;background:#e9e4dc}
+  .guide-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,6vw,90px)}
+  .guide-grid h2{font-size:clamp(2rem,4.6vw,4.2rem);max-width:16ch;letter-spacing:-.06em}
+  .guide-grid p{margin:12px 0 20px;max-width:59ch;line-height:1.68;color:#53534e}
+  .guide-grid h3{margin:0}
+  .service-answers{margin-top:clamp(52px,8vw,100px);max-width:840px}
+  .service-answers>.sub-inline{margin-top:18px}
+  @media(max-width:680px){.guide-grid{grid-template-columns:1fr}}
+
   .sub-section{padding:clamp(60px,8vw,120px) 0}.sub-section h2{max-width:16ch}
   .sub-feature-grid{list-style:none;padding:0;margin:32px 0 56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,54px)}
   .sub-feature-grid>li{border-top:1px solid var(--line);padding-top:18px}

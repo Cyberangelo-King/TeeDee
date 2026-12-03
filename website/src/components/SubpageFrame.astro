@@ -1,5 +1,6 @@
 ---
 import SubpageArrow from './SubpageArrow.astro';
+import { isIndexCandidate, subpageDiscovery } from '../lib/discovery';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { StockPhoto } from '../data/stock-photo-map';
 interface Props {
@@ -14,12 +15,23 @@ interface Props {
 }
 const { slug, title, seoTitle, label, intro, photo, assessment, actionLabel = 'Request an assessment' } = Astro.props;
 const detail = slug.startsWith('services/');
+const discovery = subpageDiscovery(slug,title,intro,photo?.src);
 const nav = [{ title:'Services', path:'/services/' }, { title:'About', path:'/about/' }, { title:'Contact', path:'/contact/' }];
-const extraNav = [{ title:'Property types', path:'/industries/' }, { title:'Projects & concepts', path:'/projects/' }, { title:'Privacy', path:'/privacy/' }];
+const extraNav = [{ title:'FAQ', path:'/faq/' }, { title:'Property types', path:'/industries/' }, { title:'Projects & concepts', path:'/projects/' }, { title:'Privacy', path:'/privacy/' }];
 const here = (path: string) => path === `/${slug}/` ? 'page' : undefined;
 ---
-<BaseLayout title={seoTitle}>
-  <meta slot="head" name="description" content={intro}>
+<BaseLayout title={seoTitle} indexEligible={isIndexCandidate(slug)}>
+  <Fragment slot="head">
+    <meta name="description" content={intro}>
+    <link rel="canonical" href={discovery.url}>
+    <meta property="og:title" content={seoTitle}>
+    <meta property="og:description" content={intro}>
+    <meta property="og:url" content={discovery.url}>
+    <meta property="og:type" content="website">
+    <meta property="og:image" content={discovery.image}>
+    <meta name="twitter:card" content="summary_large_image">
+    <script is:inline type="application/ld+json" set:html={discovery.json}></script>
+  </Fragment>
   <div class="subpage">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="sub-header">

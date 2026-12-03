@@ -7,6 +7,8 @@ function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
 walk(root);
 for(const name of ['index.html','styles.css','app.js','scene.js','fonts.css','sitemap.xml','robots.txt','assets/arrival-wide.webp','assets/arrival-phone.webp','assets/property.webp','assets/logo.webp','assets/manrope-latin.woff2'])if(!fs.existsSync(path.join(root,name)))errors.push('Missing required file '+name);
 if(fs.readFileSync(path.join(root,'styles.css'),'utf8').length<1000)errors.push('Stylesheet is unexpectedly short');
-if(htmlCount!==18)errors.push('Expected homepage, 404 and 16 Pending pages; found '+htmlCount);
+const hasFaq=fs.existsSync(path.join(root,'faq','index.html'));
+const expected=hasFaq?19:18;
+if(htmlCount!==expected)errors.push('Expected '+expected+' pages; found '+htmlCount);
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
 console.log('Homepage preflight passed: '+files+' files, '+htmlCount+' pages, no empty/corrupted text files or missing local targets.');

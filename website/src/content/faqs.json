@@ -34,5 +34,17 @@
     "order": 6,
     "question": "Does a request confirm an appointment?",
     "answer": "No. A request starts a conversation. An appointment is confirmed separately after the details have been agreed."
+  },
+  {
+    "id": "faq-7",
+    "order": 7,
+    "question": "Can I keep control of the system after installation?",
+    "answer": "Ask who will manage users and routine settings, which controls stay available during an outage, and what you will be shown at handover. The answers depend on the equipment and agreement for your property."
+  },
+  {
+    "id": "faq-8",
+    "order": 8,
+    "question": "How do we know the installation meets our needs?",
+    "answer": "Agree what the system should do before installation, then review those agreed behaviours at handover. For example, try viewing an event, controlling the right entrance or running the equipment you chose to back up."
   }
 ]

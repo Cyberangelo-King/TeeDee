@@ -1,13 +1,12 @@
 ---
-import { listFaqs } from '../lib/content';
+import { jsonLd, origin } from '../lib/discovery';
 import { organization } from '../lib/organization';
-const faqs=await listFaqs();
-const graph={'@context':'https://schema.org','@graph':[organization,{'@type':'FAQPage',mainEntity:faqs.map(({data})=>({'@type':'Question',name:data.question,acceptedAnswer:{'@type':'Answer',text:data.answer}}))}]};
-const json=JSON.stringify(graph).replace(/</g,'\\u003c');
+const graph = [organization, {'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'Teedee Edge Automations',publisher:{'@id':organization['@id']}}];
+const json = jsonLd(graph);
 ---
   <meta name="description" content="Plan CCTV, solar and inverter power, access control and building automation for your home or business with Teedee Edge Automations.">
   <meta name="page-type" content="service"><meta name="site-kind" content="tech">
-  <meta name="theme-color" content="#17191d"><meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#17191d">
   <meta property="og:title" content="Teedee — Security for the way you live."><meta property="og:description" content="Security, power and access for your property."><meta property="og:type" content="website"><meta property="og:url" content="https://teedeeedge.com/"><meta property="og:image" content="https://teedeeedge.com/assets/arrival-wide.webp"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://teedeeedge.com/">
   <link rel="icon" href="assets/logo.webp" type="image/webp">
   

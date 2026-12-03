@@ -74,6 +74,15 @@ jobs:
         run: python tests/homepage_browser.py --site website/dist --out artifacts/astro-browser
       - name: Exercise guided contact without sending enquiries
         run: python tests/contact-browser.py
+      - name: Check the FAQ hub and service accordions without JavaScript
+        run: python tests/faq-browser.py
+      - name: Verify preview and production discovery policy
+        run: |
+          node scripts/check-discovery.mjs
+          cd website
+          CONTEXT=production TEEDEE_PUBLIC_INDEX=1 npm run build -- --outDir /tmp/teedee-ci-index-test
+          cd ..
+          node scripts/check-discovery.mjs /tmp/teedee-ci-index-test production
       - name: Compare visual and semantic parity
         run: python tests/astro-parity.py
       - name: Build and test motion compatibility probe separately
