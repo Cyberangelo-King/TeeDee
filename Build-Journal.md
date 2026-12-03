@@ -120,3 +120,6 @@ I verified CI 46525551450 succeeded: 5 contract tests, 27 Chromium scenario grou
 
 ### Architecture candidate CI correction
 Run 46582947600 resolved npm dependencies and completed npm ci; astro check found one error: process is not defined in the QA route's TypeScript context. Astro also excludes underscore-prefixed routes. I isolated the probe in src/qa and generate a temporary route only for the separate compatibility build, with cleanup in finally. I retrieved the exact registry-generated package-lock.json from CI, validated its JSON and recorded it in source control. Next CI uses npm ci directly. The failed typecheck was not marked passed.
+
+## 3 December 2026 — Hosted architecture preview
+I verified CI run 46583094772 at c72552b: build, browser and astro jobs passed, including visual/semantic parity and compatibility. I checked Netlify directly: preview 6b0e5ac3b4c1a9a10c8eb0dc was canceled at change detection, while production remained 6b0d2a09e14c75ee94670d2f. I added a PR-preview-only Astro build context using the committed lockfile and existing static preflight. Production defaults, security headers and redirects were preserved. Hosted build verification remains pending; no release authorization or complete 3D redesign is claimed.

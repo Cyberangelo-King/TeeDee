@@ -47,3 +47,9 @@ Run `node scripts/check-homepage.mjs`, `node --test tests/homepage-contract.test
 CI 46525551450 confirmed 27 browser scenario groups and 5 contract tests pass; evidence artifact 15430260898. Astro candidate implemented under website/ with shared layouts/components, collections, 18 generated routes expected, asset staging, parity and compatibility tests, proposed ADR-001. Remote CI resolves dependencies because local registry DNS fails. Acceptance pending build/typecheck/parity, committed lockfile and preview. Advanced motion and 3D not implemented.
 
 - Candidate dependency resolution succeeded on CI 46582947600: Astro 5.18.2, GSAP 3.15.1, Lenis 1.3.29, Three.js 0.180.0, TypeScript 5.9.3. Exact transitive lockfile captured. First typecheck failed on process in the QA route; probe moved to build-only route generation, clean install rerun required.
+
+## 3 December 2026 — CI-qualified architecture / hosted preview gate
+- Verified run 46583094772 at c72552b: all three jobs passed, including Astro locked install, typecheck, static build, route inventory, browser contracts, visual/semantic parity, motion compatibility probe and evidence upload. G1 and G2 automated candidate checks passed; G2 hosted preview verification remains open.
+- Netlify deploy 6b0e5ac3b4c1a9a10c8eb0dc returned state error: canceled during checking build content for changes. GitHub's successful Netlify status was not proof of deployment. Production still points to 6b0d2a09e14c75ee94670d2f.
+- Changed only the PR preview context to build the locked Astro candidate, validate dist and bypass the no-content-change skip. Default production remains site/. New deployment result pending. No DNS, access control, production deploy or main branch change.
+- P0-04/P0-05 and final QA remain open. Do not merge.
