@@ -16,3 +16,7 @@ const {title,home=false,missing=false,prefix='/'}=Astro.props;
 </head>
 <body><slot /><MotionExperience /></body>
 </html>
+
+<style is:global>
+  .skip-link:not(:focus) { clip-path: inset(50%); }
+</style>
