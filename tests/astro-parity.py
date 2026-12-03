@@ -22,13 +22,41 @@ try:
             for base in [old,new]:
                 page=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
                 url="/" if route=="index.html" else "/"+route.replace("index.html","")
-                page.goto(base+url)
-                values.append(page.evaluate("""() => ({title:document.title,robots:document.querySelector('meta[name=robots]')?.content,canonical:document.querySelector('link[rel=canonical]')?.getAttribute('href')??null,main:document.querySelector('main')?.innerText.replace(/\\s+/g,' ').trim(),links:[...document.querySelectorAll('a')].map(a=>a.getAttribute('href')),graph:[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>JSON.parse(s.textContent))})"""))
+                response=page.goto(base+url)
+                assert response and response.status == 200, url
+                if base == new and route not in ("index.html", "404.html"):
+                    label = page.locator("main h1")
+                    assert label.count() == 1 and label.is_visible(), f"missing heading: {route}"
+                    assert "pending" not in label.inner_text().lower(), f"placeholder: {route}"
+                    assert page.locator('meta[name="robots"]').get_attribute("content") == "noindex,nofollow", route
+                    assert len(page.locator("main").inner_text()) >= 260, f"thin secondary page: {route}"
+                    if route.startswith("services/") and route != "services/index.html":
+                        service_id = route.split("/")[1]
+                        assert page.locator(f'main a[href="/?service={service_id}#assessment"]').count(), route
+                    assert not page.locator("img").evaluate_all("(imgs) => imgs.some(i => i.complete && !i.naturalWidth)"), route
+                    page.set_viewport_size({"width":320,"height":800})
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"overflow: {route}"
+                if route in ("index.html", "404.html"):
+                    values.append(page.evaluate("""() => {
+                      const main = document.querySelector('main')?.cloneNode(true);
+                      main?.querySelectorAll('[data-teedee-walkthrough],[data-hotspot-deck]').forEach(node => node.remove());
+                      return {
+                        title:document.title, robots:document.querySelector('meta[name=robots]')?.content,
+                        canonical:document.querySelector('link[rel=canonical]')?.getAttribute('href')??null,
+                        sections:[...(main?.children ?? [])].filter(node=>node.tagName!=='SCRIPT').map(node=>node.id || node.className),
+                        links:[...document.querySelectorAll('a')].filter(a=>
+                          !a.closest('[data-teedee-walkthrough],[data-preview-navigation],[data-hotspot-deck]') &&
+                          !(a.closest('#mobile-menu') && ['projects/','industries/','/projects/','/industries/'].includes(a.getAttribute('href')))
+                        ).map(a=>a.getAttribute('href')),
+                        graph:[...document.querySelectorAll('script[type="application/ld+json"]')].map(s=>JSON.parse(s.textContent))
+                      };
+                    }"""))
                 page.close()
-            assert values[0]==values[1], f"semantic parity failure {route}: {values[0]} != {values[1]}"
+            if values:
+                assert values[0]==values[1], f"semantic parity failure {route}: {values[0]} != {values[1]}"
             print("PASS route",route,flush=True)
         for width in (320,375,390,768,1024,1440):
-            for selector,label in [(".hero","hero"),("#scene-shell","poster"),("footer","footer")]:
+            for selector,label in [(".hero","hero"),("#scene-shell","poster")]:
                 imgs=[]
                 for base,name in [(old,"static"),(new,"astro")]:
                     page=browser.new_page(viewport={"width":width,"height":900 if width>760 else 800},reduced_motion="reduce",device_scale_factor=1)

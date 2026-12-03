@@ -107,7 +107,7 @@ def verify(browser, base, label, enhanced):
     page.locator("#scene-start").click()
     expect(page.locator("#property-scene")).to_have_attribute("data-rendered", "true", timeout=15000)
     expect(page.locator("#scene-tools")).to_be_visible()
-    if page.locator("#property-scene").get_attribute("data-engine") == "three":
+    if page.locator("#property-scene").get_attribute("data-td-engine") == "three":
         expect(page.locator("#property-scene")).to_have_attribute("data-renderer", "three")
     assert page.evaluate("window.__qa.draws") > 0, "renderer did not submit WebGL draws"
     for system in ("security", "access", "power"):
@@ -148,6 +148,40 @@ def verify(browser, base, label, enhanced):
     expect(page.locator("#property-scene")).to_have_attribute("data-rendered","true", timeout=15000)
     page.locator("#static-scene").click()
     checked(f"{label}: WebGL initialization, three systems, orbit, disposal and reopen")
+    if page.locator("#property-scene").get_attribute("data-td-engine") == "three":
+        page.locator("#tab-security").click()
+        page.locator("#scene-start").click()
+        deck = page.locator("[data-hotspot-deck]")
+        expect(deck).to_be_visible()
+        expect(deck.locator("[data-device]")).to_have_count(7)
+        rear = deck.get_by_role("button", name="Rear camera", exact=True)
+        rear.focus()
+        rear.press("Enter")
+        expect(rear).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#property-scene")).to_have_attribute("data-active-device", "rear-camera")
+        deck.get_by_role("button", name="Show coverage cue").click()
+        expect(deck.get_by_role("button", name="Hide coverage cue")).to_be_visible()
+        page.locator("#tab-access").click()
+        canvas = page.locator("#property-scene")
+        deck.get_by_role("button", name="Front smart lock", exact=True).click()
+        deck.get_by_role("button", name="Lock front door", exact=True).click()
+        expect(canvas).to_have_attribute("data-front-lock", "locked")
+        expect(canvas).to_have_attribute("data-gate-state", "open")
+        deck.get_by_role("button", name="Service-door smart lock", exact=True).click()
+        deck.get_by_role("button", name="Unlock service door", exact=True).click()
+        expect(canvas).to_have_attribute("data-front-lock", "locked")
+        expect(canvas).to_have_attribute("data-service-lock", "unlocked")
+        deck.get_by_role("button", name="Sliding gate", exact=True).click()
+        deck.get_by_role("button", name="Close gate", exact=True).click()
+        expect(canvas).to_have_attribute("data-gate-state", "closed")
+        page.locator("#tab-power").click()
+        deck.get_by_role("button", name="Pathway lighting", exact=True).click()
+        deck.get_by_role("button", name="Turn lights on", exact=True).click()
+        expect(deck.get_by_role("button", name="Turn lights off", exact=True)).to_be_visible()
+        page.locator("#static-scene").click()
+        expect(deck).to_be_hidden()
+        checked(f"{label}: peripheral cameras, keyboard activation and independent access/power controls")
+
     page.locator('[data-filter="power"]').click()
     assert page.locator(".service-row:not([hidden])").count() > 0
     assert page.locator('.service-row:not([hidden]):not([data-category="power"])').count() == 0
@@ -200,8 +234,17 @@ def verify(browser, base, label, enhanced):
             expect(page.locator("#scene-context")).to_have_text("Business / Power")
             page.locator("#scene-start").tap()
             expect(page.locator("#property-scene")).to_have_attribute("data-rendered", "true", timeout=15000)
-            if page.locator("#property-scene").get_attribute("data-engine") == "three":
+            if page.locator("#property-scene").get_attribute("data-td-engine") == "three":
                 expect(page.locator("#property-scene")).to_have_attribute("data-renderer", "three")
+                deck = page.locator("[data-hotspot-deck]")
+                expect(deck).to_be_visible()
+                expect(deck.locator("[data-device]")).to_have_count(3)
+                deck.get_by_role("button", name="Pathway lighting", exact=True).tap()
+                deck.get_by_role("button", name="Turn lights on", exact=True).tap()
+                expect(deck.get_by_role("button", name="Turn lights off", exact=True)).to_be_visible()
+                expect(page.locator("#property-scene")).to_have_attribute("data-active-device", "path-lighting")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+
             if motion == "reduce":
                 expect(page.locator("#animate-scene")).to_be_disabled()
             page.locator("#rotate-left").tap()
@@ -257,6 +300,25 @@ def verify(browser, base, label, enhanced):
         expect(page.locator("#service-choice")).to_have_value("access-control-biometrics")
         page.close()
         checked(f"{label}: no WebGL keeps the explorer and enquiry usable")
+    if enhanced:
+        page = page_for(browser, 1440, reduced="no-preference")
+        page.goto(base)
+        walk = page.locator("[data-teedee-walkthrough]")
+        if walk.count():
+            expect(walk).to_have_attribute("data-motion-state", "ready", timeout=12000)
+            if page.evaluate("matchMedia('(any-pointer: fine)').matches"):
+                expect(walk).to_have_attribute("data-wheel-smoothing", "lenis")
+            walk.get_by_role("link", name="Explore access").click()
+            expect(page.locator("#tab-access")).to_have_attribute("aria-selected", "true")
+            assert page.evaluate("location.hash") == "#explore"
+            expect(page.locator("#property-scene")).to_be_hidden()
+            page.emulate_media(reduced_motion="reduce")
+            expect(walk).not_to_have_attribute("data-motion-state", "ready")
+            assert not page.evaluate("document.documentElement.classList.contains('lenis')")
+            page.goto(base + "/?service=smart-locks#assessment")
+            expect(page.locator("#service-choice")).to_have_value("smart-locks")
+            checked(f"{label}: Lenis, native chapter links, reduced motion and service enquiry prefill")
+        page.close()
     page = page_for(browser, 390, js=False)
     page.goto(base)
     expect(page.locator(".hero-copy h1")).to_be_visible()

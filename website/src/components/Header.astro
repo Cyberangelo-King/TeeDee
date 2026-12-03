@@ -23,6 +23,19 @@
   </header>
   <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="menu-title">
     <div class="menu-top"><h2 id="menu-title">Menu</h2><button class="icon-button" data-close-menu aria-label="Close menu"><svg class="icon"><use href="#close"/></svg></button></div>
-    <nav aria-label="Mobile navigation"><a href="./">Home <svg class="icon"><use href="#arrow"/></svg></a><a href="services/">Services <span>Pending</span></a><a href="about/">About <span>Pending</span></a><a href="contact/">Contact <span>Pending</span></a></nav>
+    <nav aria-label="Mobile navigation">
+      <a href="./">Home <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="services/">Services <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="industries/">Industries <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="projects/">Projects <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="about/">About <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="contact/">Contact <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
     <a class="button" data-close-menu href="#assessment">Request an assessment</a><p class="menu-bottom">Security. Power. Access.</p>
   </dialog>
+
+<style>
+  .mobile-menu nav { margin-bottom: clamp(16px, 4vh, 30px); }
+  .mobile-menu nav a { padding-block: clamp(9px, 1.7vh, 16px); font-size: clamp(21px, 6vw, 29px); min-height: 44px; }
+  .mobile-menu nav a svg { width: 16px; height: 16px; }
+</style>

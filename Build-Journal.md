@@ -126,3 +126,6 @@ I verified CI run 46583094772 at c72552b: build, browser and astro jobs passed, 
 
 ### 3 December 2026 — Three.js explorer increment
 Built the conceptual home/business diorama for the isolated Astro candidate. Connected the Surveillance, Access and Power tabs to scene highlights, with a sliding gate and a hinged entry door in Access. The new renderer is loaded only on request; the poster, existing assessment flow and production deployment remain independent. Validated the locked Astro build, keyboard/touch controls, failed-import and no-WebGL fallback, and the unsent enquiry preview. See [the execution log](docs/INTELLIGENCE-IN-MOTION.md) for remaining release gates.
+
+### 3 December 2026 — interactive walkthrough and supporting pages
+Expanded the conceptual estate model with seven individually explorable cameras, separate gate/reader and lock actions, a lighting demo, progressive input and desktop/mobile affordances. Added the three-chapter Lenis/ScrollTrigger walkthrough and replaced the 16 secondary placeholders with useful draft pages. Kept all stock photos labeled and logged for clean replacement; enquiry links preselect existing service options without transmitting anything. See the [execution log](docs/INTELLIGENCE-IN-MOTION.md), [page inventory](docs/SECONDARY-PAGES.md) and [image register](docs/STOCK-PHOTO-REGISTER.md).

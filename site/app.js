@@ -47,7 +47,7 @@ function renewCanvas() {
   const previous = $('#property-scene');
   const fresh = previous.cloneNode(false);
   fresh.removeAttribute('data-rendered');
-  fresh.removeAttribute('data-renderer');
+  for (const key of ['engine','renderer','activeDevice','deviceHover','gateState','frontLock','serviceLock']) delete fresh.dataset[key];
   fresh.hidden = true;
   previous.replaceWith(fresh);
 }
@@ -66,7 +66,7 @@ async function startScene() {
   $('#scene-status').textContent = ''; $('#scene-start').disabled = true;
   state.loading = true;
   try {
-    const useThree = $('#property-scene').dataset.engine === 'three';
+    const useThree = $('#property-scene').dataset.tdEngine === 'three';
     const { createPropertyScene } = useThree ? await window.loadTeedeePropertyScene() : await import('./scene.js');
     if (generation !== state.generation) return;
     $('#property-scene').hidden = false;
@@ -109,6 +109,10 @@ $$('[data-filter]').forEach(button => button.addEventListener('click', () => {
 
 // A prepared message is never described as received or sent.
 const form = $('#assessment-form'); const enquiry = $('#enquiry-dialog'); let prepared = '';
+const requestedService = new URLSearchParams(location.search).get('service');
+if (requestedService && [...$('#service-choice').options].some(option => option.value === requestedService)) {
+  $('#service-choice').value = requestedService;
+}
 const fields = { name: $('#full-name'), contact: $('#contact-detail'), location: $('#property-location'), details: $('#project-details') };
 function validateField(key) {
   const field = fields[key]; const value = field.value.trim(); let error = '';
