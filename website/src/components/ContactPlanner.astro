@@ -1,0 +1,305 @@
+---
+import SubpageArrow from './SubpageArrow.astro';
+
+interface Props { serviceIndex: { id: string; title: string }[] }
+const { serviceIndex } = Astro.props;
+const telephone = 'tel:+2348068999442';
+const whatsapp = 'https://wa.me/2348068999442';
+const email = 'mailto:info@teedeeedgeautomations.com';
+const properties = ['Home', 'Business', 'Estate or shared building', 'Other'];
+---
+<section class="contact-band" id="contact-planner" aria-labelledby="planner-title">
+  <div class="wrap contact-layout">
+    <div class="contact-form-area">
+      <p class="eyebrow">From a question to a useful brief</p>
+      <h2 id="planner-title">Plan your enquiry.</h2>
+      <p class="planner-intro">A few details help Teedee understand the work. You choose how to send the draft, or whether to send it at all.</p>
+      <contact-planner>
+        <form method="dialog" novalidate hidden>
+          <ol class="steps" aria-label="Enquiry progress">
+            <li data-step-number="0" aria-current="step"><span aria-hidden="true">01</span> Your property</li>
+            <li data-step-number="1"><span aria-hidden="true">02</span> Contact details</li>
+            <li data-step-number="2"><span aria-hidden="true">03</span> Review</li>
+          </ol>
+
+          <section data-panel="0" aria-labelledby="planner-project-heading">
+            <h3 id="planner-project-heading" tabindex="-1">What is the enquiry about?</h3>
+            <div class="field-grid">
+              <div class="planner-field">
+                <label for="planner-service">Service</label>
+                <select id="planner-service" name="service" required aria-describedby="planner-service-error">
+                  <option value="" disabled selected>Select a service</option>
+                  <option value="multiple">Several systems / help me decide</option>
+                  {serviceIndex.map(({ id, title }) => <option value={id}>{title}</option>)}
+                </select>
+                <p class="planner-error" id="planner-service-error"></p>
+              </div>
+              <div class="planner-field">
+                <label for="planner-property">Property type</label>
+                <select id="planner-property" name="property" required aria-describedby="planner-property-error">
+                  <option value="" disabled selected>Select a property type</option>
+                  {properties.map(property => <option>{property}</option>)}
+                </select>
+                <p class="planner-error" id="planner-property-error"></p>
+              </div>
+            </div>
+            <div class="planner-field">
+              <label for="planner-location">Area or city</label>
+              <input id="planner-location" name="location" required autocomplete="address-level2" maxlength="100" aria-describedby="planner-location-note planner-location-error">
+              <p class="planner-note" id="planner-location-note">No street address needed at this stage.</p>
+              <p class="planner-error" id="planner-location-error"></p>
+            </div>
+            <div class="planner-field">
+              <label for="planner-context">What do you want to change?</label>
+              <textarea id="planner-context" name="context" rows="4" required minlength="10" maxlength="800" aria-describedby="planner-context-note planner-context-error"></textarea>
+              <p class="planner-note" id="planner-context-note">Briefly describe what you want to protect, power or control. Leave out passwords and access codes.</p>
+              <p class="planner-error" id="planner-context-error"></p>
+            </div>
+            <div class="planner-actions"><button type="submit" class="button">Continue <SubpageArrow /></button></div>
+          </section>
+
+          <section data-panel="1" aria-labelledby="planner-contact-heading" hidden>
+            <h3 id="planner-contact-heading" tabindex="-1">How should Teedee reply?</h3>
+            <div class="field-grid">
+              <div class="planner-field">
+                <label for="planner-name">Name</label>
+                <input id="planner-name" name="name" required autocomplete="name" maxlength="90" aria-describedby="planner-name-error">
+                <p class="planner-error" id="planner-name-error"></p>
+              </div>
+              <div class="planner-field">
+                <label for="planner-method">Preferred contact method</label>
+                <select id="planner-method" name="method" aria-describedby="planner-method-error">
+                  <option value="email">Email</option><option value="tel">Phone</option><option value="whatsapp">WhatsApp</option>
+                </select>
+                <p class="planner-error" id="planner-method-error"></p>
+              </div>
+            </div>
+            <div class="planner-field" data-email-field>
+              <label for="planner-email">Email address</label>
+              <input id="planner-email" type="email" name="email" required autocomplete="email" maxlength="120" aria-describedby="planner-email-error">
+              <p class="planner-error" id="planner-email-error"></p>
+            </div>
+            <div class="planner-field" data-phone-field hidden>
+              <label for="planner-phone">Phone number</label>
+              <input id="planner-phone" type="tel" name="phone" autocomplete="tel" maxlength="30" aria-describedby="planner-phone-error">
+              <p class="planner-error" id="planner-phone-error"></p>
+            </div>
+            <div class="planner-actions">
+              <button type="button" class="planner-secondary" data-back>Back</button>
+              <button type="submit" class="button">Review enquiry <SubpageArrow /></button>
+            </div>
+          </section>
+
+          <section data-panel="2" aria-labelledby="planner-review-heading" hidden>
+            <h3 id="planner-review-heading" tabindex="-1">Review before sending</h3>
+            <p class="planner-message">This is a draft. Nothing has been sent.</p>
+            <label for="planner-summary">Your enquiry draft</label>
+            <textarea id="planner-summary" class="planner-summary" readonly rows="9"></textarea>
+            <p class="planner-note">WhatsApp and email open a draft in another app. Check the details there and press Send yourself.</p>
+            <div class="planner-actions review-actions">
+              <a class="button" data-draft-whatsapp target="_blank" rel="noopener noreferrer">Open WhatsApp draft <SubpageArrow /></a>
+              <a class="planner-secondary" data-draft-email>Open email draft</a>
+              <button type="button" class="planner-secondary" data-copy>Copy draft</button>
+              <button type="button" class="planner-secondary" data-back>Edit details</button>
+            </div>
+            <p class="planner-note" role="status" data-copy-status></p>
+          </section>
+          <p class="sr-only" role="status" data-step-status></p>
+        </form>
+        <p class="planner-js-note" data-unavailable>The guided form needs JavaScript. You can still call, message on WhatsApp or email Teedee using the direct links.</p>
+      </contact-planner>
+    </div>
+
+    <aside class="contact-side" data-motion-reveal aria-labelledby="contact-direct-title">
+      <p class="eyebrow">Prefer to reach out directly?</p>
+      <h3 id="contact-direct-title">Contact Teedee.</h3>
+      <ul>
+        <li><a href={telephone}><div><span>Call</span><strong>0806 899 9442</strong></div><SubpageArrow /></a></li>
+        <li><a href={whatsapp}><div><span>Chat</span><strong>Open WhatsApp</strong></div><SubpageArrow /></a></li>
+        <li><a href={email}><div><span>Email</span><strong>info@teedeeedgeautomations.com</strong></div><SubpageArrow /></a></li>
+      </ul>
+      <p class="planner-note">An enquiry does not book an appointment. <a href="/privacy/">See how the enquiry form handles your details.</a></p>
+    </aside>
+  </div>
+</section>
+
+<script>
+  type PlannerControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+  class TeeDeeContactPlanner extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      const get = <T extends HTMLElement>(selector: string) => this.querySelector<T>(selector)!;
+      const form = get<HTMLFormElement>('form');
+      const stepPanels = [...this.querySelectorAll<HTMLElement>('[data-panel]')];
+      const stepMarkers = [...this.querySelectorAll<HTMLElement>('[data-step-number]')];
+      const field = (name: string) => get<PlannerControl>('#planner-' + name);
+      const service = get<HTMLSelectElement>('#planner-service');
+      const method = get<HTMLSelectElement>('#planner-method');
+      const summary = get<HTMLTextAreaElement>('#planner-summary');
+      const wa = get<HTMLAnchorElement>('[data-draft-whatsapp]');
+      const email = get<HTMLAnchorElement>('[data-draft-email]');
+      const stepStatus = get('[data-step-status]');
+      const copyStatus = get('[data-copy-status]');
+      const requestedService = new URLSearchParams(location.search).get('service');
+      if (requestedService && Array.from(service.options).some(option => !option.disabled && option.value === requestedService)) service.value = requestedService;
+
+      const guidance: Record<string, string> = {
+        service: 'Choose a service, or choose help deciding.',
+        property: 'Choose a property type.',
+        location: 'Enter your area or city.',
+        context: 'Describe what you want to change in at least 10 characters.',
+        name: 'Enter your name.',
+        email: 'Enter a valid email address.',
+        phone: 'Enter a valid phone number.',
+      };
+
+      let step = 0;
+      let draft = '';
+      const replyField = () => method.value === 'email' ? 'email' : 'phone';
+
+      function error(name: string, message = '') {
+        const input = field(name);
+        if (message) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+        get('#planner-' + name + '-error').textContent = message;
+      }
+
+      function valid(name: string) {
+        const input = field(name);
+        const value = input.value.trim();
+        let ok = Boolean(value && input.validity.valid);
+        if (name === 'context') ok &&= value.length >= 10;
+        if (name === 'phone') ok &&= /^\+?[\d(). -]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ''));
+        error(name, ok ? '' : guidance[name]);
+        return ok;
+      }
+
+      function updateMethod() {
+        const useEmail = replyField() === 'email';
+        get('[data-email-field]').hidden = !useEmail;
+        get('[data-phone-field]').hidden = useEmail;
+        for (const name of ['email', 'phone']) {
+          const input = field(name);
+          input.required = name === replyField();
+          input.disabled = name !== replyField();
+          error(name);
+        }
+      }
+
+      function show(next: number, moveFocus = true) {
+        step = next;
+        stepPanels.forEach((panel, index) => { panel.hidden = index !== step; });
+        stepMarkers.forEach((marker, index) => {
+          if (index === step) marker.setAttribute('aria-current', 'step');
+          else marker.removeAttribute('aria-current');
+        });
+        if (step < 2) {
+          wa.removeAttribute('href');
+          email.removeAttribute('href');
+          summary.value = '';
+          draft = '';
+        }
+        copyStatus.textContent = '';
+        if (moveFocus) {
+          stepStatus.textContent = 'Step ' + (step + 1) + ' of 3';
+          stepPanels[step].querySelector('h3')?.focus();
+        }
+      }
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (step === 2) return;
+        const names = step === 0 ? ['service', 'property', 'location', 'context'] : ['name', replyField()];
+        const errors = names.filter(name => !valid(name));
+        if (errors.length) {
+          field(errors[0]).focus();
+          stepStatus.textContent = 'Check ' + (errors.length === 1 ? 'one field' : errors.length + ' fields') + ' before continuing.';
+          return;
+        }
+        if (step === 0) { show(1); return; }
+        const contactLabel = method.selectedOptions[0].textContent;
+        draft = [
+          'Hello Teedee, I’d like to discuss an assessment.',
+          '',
+          'Service: ' + service.selectedOptions[0].textContent,
+          'Property: ' + field('property').value,
+          'Area: ' + field('location').value.trim(),
+          'Context: ' + field('context').value.trim(),
+          '',
+          'Name: ' + field('name').value.trim(),
+          'Reply via ' + contactLabel + ': ' + field(replyField()).value.trim(),
+        ].join('\n');
+        summary.value = draft;
+        wa.href = 'https://wa.me/2348068999442?text=' + encodeURIComponent(draft);
+        email.href = 'mailto:info@teedeeedgeautomations.com?subject=Website%20assessment%20enquiry&body=' + encodeURIComponent(draft.replace(/\n/g, '\r\n'));
+        show(2);
+      });
+
+      method.addEventListener('change', updateMethod);
+      for (const name of Object.keys(guidance)) {
+        field(name).addEventListener('input', () => {
+          if (field(name).hasAttribute('aria-invalid')) valid(name);
+        });
+      }
+      this.querySelectorAll('[data-back]').forEach(button => button.addEventListener('click', () => show(step - 1)));
+      get('[data-copy]').addEventListener('click', async () => {
+        try {
+          if (!navigator.clipboard || !draft) throw new Error('Clipboard unavailable');
+          await navigator.clipboard.writeText(draft);
+          copyStatus.textContent = 'Draft copied. Nothing was sent.';
+        } catch {
+          summary.focus();
+          summary.select();
+          copyStatus.textContent = 'The draft is selected. Use your device’s Copy command.';
+        }
+      });
+
+      updateMethod();
+      show(0, false);
+      this.dataset.ready = 'true';
+      form.hidden = false;
+      get('[data-unavailable]').hidden = true;
+    }
+  }
+  if (!customElements.get('contact-planner')) customElements.define('contact-planner', TeeDeeContactPlanner);
+</script>
+
+<style>
+  .contact-band{padding:clamp(52px,8vw,110px) 0;background:var(--paper);scroll-margin-top:30px}
+  .contact-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(26px,5vw,80px);align-items:start}
+  .planner-intro{color:#53534e;max-width:53ch;margin:14px 0 28px}
+  contact-planner{display:block;min-width:0}
+  form{border:1px solid var(--line);padding:clamp(18px,4vw,36px);background:#fbfaf6}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;margin:0 0 24px;list-style:none}
+  .steps li{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:2px solid #d6d1c8;padding:2px 0 9px;color:#55544e;font-size:.77rem}
+  .steps li span{color:#865128;font-weight:800}
+  .steps li[aria-current]{border-color:#a52830;color:var(--ink);font-weight:800}
+  [data-panel] h3{margin-bottom:20px}
+  [data-panel] h3:focus{outline:none}
+  .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  .planner-field{margin-bottom:16px;min-width:0}
+  .planner-field label,[data-panel] label{display:block;font-size:.86rem;font-weight:800;margin-bottom:6px}
+  .planner-field input,.planner-field select,.planner-field textarea,.planner-summary{display:block;width:100%;min-width:0;min-height:47px;padding:10px 12px;border:1px solid #aaa399;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+  .planner-field textarea,.planner-summary{resize:vertical}
+  .planner-field [aria-invalid]{border-color:#a52830}
+  .planner-error,.planner-note{font-size:.82rem;line-height:1.55;margin-top:5px}
+  .planner-error{color:#9a1b22;font-weight:800}
+  .planner-error:empty{display:none}
+  .planner-note,.planner-js-note{color:#53534e}
+  .planner-note a{text-decoration:underline;text-underline-offset:3px}
+  .planner-message{font-weight:800;margin:-9px 0 15px;color:#55544e}
+  .planner-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px;margin-top:22px}
+  .planner-secondary{min-height:46px;display:inline-flex;align-items:center;padding:8px 13px;border:1px solid #a59e92;font-size:.9rem;font-weight:800}
+  .planner-secondary:hover{background:#eee8dd}
+  .contact-side{background:#e9e4dc;padding:clamp(20px,4vw,34px);margin-top:clamp(0px,3vw,50px);min-width:0}
+  .contact-side .eyebrow{margin-bottom:10px}
+  .contact-side ul{list-style:none;padding:0;margin:14px 0 18px}
+  .contact-side li{border-bottom:1px solid #c4bdb2}
+  .contact-side li a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0}
+  .contact-side li a:hover strong{text-decoration:underline;text-underline-offset:3px}
+  .contact-side li span{display:block;color:#55544e;font-size:.77rem}
+  .contact-side li strong{display:block;font-size:.9rem;overflow-wrap:anywhere}
+  @media(max-width:820px){.contact-layout{grid-template-columns:1fr}.contact-side{margin-top:0}}
+  @media(max-width:510px){.field-grid{grid-template-columns:1fr}.review-actions>.button{width:100%}.steps li{align-content:flex-start}}
+</style>

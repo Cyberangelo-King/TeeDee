@@ -1,4 +1,5 @@
 ---
+import MotionExperience from "../components/MotionExperience.astro";
 interface Props { title: string; home?: boolean; missing?: boolean; prefix?: string; }
 const {title,home=false,missing=false,prefix='/'}=Astro.props;
 ---
@@ -13,5 +14,5 @@ const {title,home=false,missing=false,prefix='/'}=Astro.props;
 {!home && <link rel="stylesheet" href={prefix+'styles.css'}>}
 <slot name="head" />
 </head>
-<body><slot /></body>
+<body><slot /><MotionExperience /></body>
 </html>

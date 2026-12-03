@@ -72,6 +72,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Test Astro candidate against existing contracts
         run: python tests/homepage_browser.py --site website/dist --out artifacts/astro-browser
+      - name: Exercise guided contact without sending enquiries
+        run: python tests/contact-browser.py
       - name: Compare visual and semantic parity
         run: python tests/astro-parity.py
       - name: Build and test motion compatibility probe separately
@@ -85,5 +87,6 @@ jobs:
           path: |
             artifacts/astro-browser
             artifacts/astro-parity
+            artifacts/contact-browser
             website/package-lock.json
           retention-days: 14

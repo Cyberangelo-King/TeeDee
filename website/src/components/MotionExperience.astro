@@ -1,0 +1,37 @@
+
+<script>
+  const content = document.querySelector<HTMLElement>('main');
+  if (content?.querySelector('[data-motion-hero], [data-motion-reveal], [data-motion-parallax], [data-teedee-walkthrough], [data-motion-services]')) {
+    const root = content;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let cleanup: (() => void) | undefined;
+    let generation = 0;
+
+    function synchronize() {
+      const request = ++generation;
+      if (preference.matches) {
+        cleanup?.();
+        cleanup = undefined;
+        return;
+      }
+      if (!cleanup) {
+        void import('../client/teedee-motion')
+          .then(({ mountTeedeeMotion }) => {
+            if (generation === request && !preference.matches && !cleanup) cleanup = mountTeedeeMotion(root);
+          })
+          .catch(() => {
+            // The document remains fully readable and navigable without motion.
+          });
+      }
+    }
+    function suspend() {
+      generation++;
+      cleanup?.();
+      cleanup = undefined;
+    }
+    preference.addEventListener('change', synchronize);
+    window.addEventListener('pagehide', suspend);
+    window.addEventListener('pageshow', (event) => { if (event.persisted) synchronize(); });
+    synchronize();
+  }
+</script>

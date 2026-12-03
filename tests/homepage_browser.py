@@ -306,6 +306,15 @@ def verify(browser, base, label, enhanced):
         walk = page.locator("[data-teedee-walkthrough]")
         if walk.count():
             expect(walk).to_have_attribute("data-motion-state", "ready", timeout=12000)
+            if page.locator("[data-motion-hero]").count():
+                image = page.locator(".hero-image img")
+                page.wait_for_function("document.querySelector('.hero-image img').style.transform !== ''")
+                start = image.evaluate("(el) => getComputedStyle(el).transform")
+                page.evaluate("window.scrollTo({top: 420, behavior: 'instant'})")
+                page.wait_for_function("""start =>
+                  getComputedStyle(document.querySelector('.hero-image img')).transform !== start
+                """, arg=start, timeout=5000)
+                expect(page.locator("#hero-title")).to_be_visible()
             if page.evaluate("matchMedia('(any-pointer: fine)').matches"):
                 expect(walk).to_have_attribute("data-wheel-smoothing", "lenis")
             walk.get_by_role("link", name="Explore access").click()
@@ -315,6 +324,8 @@ def verify(browser, base, label, enhanced):
             page.emulate_media(reduced_motion="reduce")
             expect(walk).not_to_have_attribute("data-motion-state", "ready")
             assert not page.evaluate("document.documentElement.classList.contains('lenis')")
+            if page.locator("[data-motion-hero]").count():
+                assert page.locator(".hero-image img").evaluate("(el) => !el.style.transform")
             page.goto(base + "/?service=smart-locks#assessment")
             expect(page.locator("#service-choice")).to_have_value("smart-locks")
             checked(f"{label}: Lenis, native chapter links, reduced motion and service enquiry prefill")

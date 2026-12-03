@@ -40,12 +40,12 @@ const here = (path: string) => path === `/${slug}/` ? 'page' : undefined;
             <span aria-current="page">{label}</span>
           </nav>
           <div class:list={['sub-hero-grid', { 'has-photo': Boolean(photo) }]}>
-            <div class="sub-hero-copy">
+            <div class="sub-hero-copy" data-motion-reveal>
               <h1>{title}</h1>
               <p>{intro}</p>
               {assessment && <a class="button" href={assessment}>{actionLabel}<SubpageArrow /></a>}
             </div>
-            {photo && <figure class="sub-photo"><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} style={{ objectPosition: photo.position }} decoding="async" fetchpriority="high"><figcaption>{photo.label}</figcaption></figure>}
+            {photo && <figure class="sub-photo" data-motion-frame><img data-motion-parallax src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} style={{ objectPosition: photo.position }} decoding="async" fetchpriority="high"><figcaption>{photo.label}</figcaption></figure>}
           </div>
         </div>
       </div>
@@ -73,6 +73,7 @@ const here = (path: string) => path === `/${slug}/` ? 'page' : undefined;
 </BaseLayout>
 
 <style>
+  .subpage>.skip-link:not(:focus){clip-path:inset(50%)}
   .sub-header{background:var(--paper);border-bottom:1px solid var(--line)}
   .sub-header-inner{min-height:90px;display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center}
   .sub-brand{justify-self:start}
@@ -91,9 +92,9 @@ const here = (path: string) => path === `/${slug}/` ? 'page' : undefined;
   .has-photo h1{font-size:clamp(2.8rem,5.3vw,5.8rem)}
   .sub-hero-copy>p{max-width:53ch;margin-top:clamp(22px,3vw,34px);font-size:clamp(1rem,1.4vw,1.24rem);color:#e0ddd5;line-height:1.66}
   .sub-hero-copy>.button{margin-top:32px}
-  .sub-photo{position:relative;margin:0;min-width:0;background:#262b2e}
+  .sub-photo{position:relative;margin:0;min-width:0;overflow:hidden;background:#262b2e}
   .sub-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-  .sub-photo figcaption{position:absolute;right:12px;bottom:12px;background:#17191de8;padding:7px 11px;color:#fff;font-size:.7rem;letter-spacing:.055em}
+  .sub-photo figcaption{position:absolute;z-index:1;right:12px;bottom:12px;background:#17191de8;padding:7px 11px;color:#fff;font-size:.7rem;letter-spacing:.055em}
   .sub-footer-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:start;gap:32px;padding-bottom:32px;border-bottom:1px solid #42433e}
   .sub-footer-top nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 12px}
   .sub-top{padding:12px 0}

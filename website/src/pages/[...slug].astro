@@ -1,5 +1,7 @@
 ---
 import SubpageArrow from '../components/SubpageArrow.astro';
+import AboutCompany from '../components/AboutCompany.astro';
+import ContactPlanner from '../components/ContactPlanner.astro';
 import { getCollection } from 'astro:content';
 import SubpageFrame from '../components/SubpageFrame.astro';
 import { pageStories, serviceStories, type ContentSection } from '../data/subpage-content';
@@ -25,20 +27,12 @@ const title = service ? label : page.title;
 const intro = service?.intro ?? page.intro;
 const photoKey = service?.photo ?? page?.photo;
 const photo = photoKey ? stockPhotos[photoKey] ?? stockPhotos.property : undefined;
-const assessment = serviceId ? `/?service=${serviceId}#assessment` : '/#assessment';
-const talk = 'mailto:info@teedeeedgeautomations.com';
-const phone = 'tel:+2348068999442';
-const whatsapp = 'https://wa.me/2348068999442';
+const assessment = serviceId ? `/contact/?service=${serviceId}#contact-planner` : '/contact/#contact-planner';
 const categories = [
   { id:'security', label:'Security', text:'See the areas that matter and plan how people respond.' },
   { id:'power', label:'Power', text:'Keep the equipment you rely on running when it matters.' },
   { id:'access', label:'Access', text:'Decide who gets in, where and when.' },
   { id:'connected', label:'Connected systems & training', text:'Join up devices and routines or ask about practical learning.' },
-];
-const about: ContentSection[] = [
-  {title:'Share the need',text:'Tell us what you want to see, keep running or control. You can start with a single system or discuss several together.'},
-  {title:'Discuss the property',text:'Talk through how people use the site, the equipment already in place and any issues you want to resolve.'},
-  {title:'Agree the scope',text:'Confirm the work and equipment after the property has been assessed. An enquiry is a starting point, not a quotation or appointment.'},
 ];
 const scenarios: (ContentSection & {links:string[]})[] = [
   {title:'Homes',text:'Think about household arrival, visitors, areas to monitor and the equipment you want to keep running.',links:['cctv-systems','smart-locks','solar-and-inverter']},
@@ -48,13 +42,13 @@ const scenarios: (ContentSection & {links:string[]})[] = [
 const privacy: ContentSection[] = [
   {title:'What the assessment asks for',text:'The form asks for your name, email address or phone number, property type, location, the system you are interested in, and a short description of what you need. Share only what is needed to explain the enquiry, and keep out passwords, codes and sensitive documents.'},
   {title:'What happens in the form',text:'The website prepares the message in your browser. Nothing is sent when you prepare or review it. If you select Copy, the message is placed on your device clipboard for you to use.'},
-  {title:'When you contact Teedee',text:'If you continue to WhatsApp, the prepared text is passed to WhatsApp as a draft. Review it before sending it. If you contact Teedee by phone or email, you choose what to share through that channel. Check the applicable provider’s own privacy information.'},
+  {title:'When you contact Teedee',text:'If you continue to WhatsApp, the prepared text is passed to WhatsApp as a draft. The Contact planner can also open a draft in your email application. Review any draft before sending, and choose what to share if you contact Teedee by phone. Check the applicable provider’s own privacy information.'},
   {title:'Questions about an enquiry',text:'Use the contact page if you have a question about information you sent. Retention, other processing and any future website tracking need an approved company notice before production release.'},
 ];
 const linksFor = (ids:string[]) => ids.flatMap(id => serviceIndex.filter(item => item.id === id));
-const heroAction = slug === 'privacy' || slug === 'services' ? undefined : slug === 'projects' ? '/#explore' : assessment;
+const heroAction = slug === 'privacy' || slug === 'services' ? undefined : slug === 'projects' ? '/#explore' : slug === 'contact' ? '#contact-planner' : assessment;
 ---
-<SubpageFrame {slug} {title} {intro} label={service ? label : page.label} seoTitle={label+' | Teedee Edge Automations'} {photo} assessment={heroAction} actionLabel={slug === 'projects' ? 'Explore the property concept' : serviceId === 'training' ? 'Ask about technical training' : 'Request an assessment'}>
+<SubpageFrame {slug} {title} {intro} label={service ? label : page.label} seoTitle={label+' | Teedee Edge Automations'} {photo} assessment={heroAction} actionLabel={slug === 'projects' ? 'Explore the property concept' : slug === 'contact' ? 'Plan an enquiry' : serviceId === 'training' ? 'Ask about technical training' : 'Request an assessment'}>
   {service && (
     <section class="sub-section">
       <div class="wrap">
@@ -77,12 +71,7 @@ const heroAction = slug === 'privacy' || slug === 'services' ? undefined : slug 
       <div class="sub-callout"><div><h3>Need more than one system?</h3><p>Describe what you want to achieve. You don’t need to choose the equipment first.</p></div><a class="button" href={assessment}>Request an assessment <SubpageArrow /></a></div>
     </div></section>
   )}
-  {slug === 'about' && (
-    <section class="sub-section"><div class="wrap"><p class="eyebrow">From need to scope</p><h2>How an enquiry starts</h2>
-      <ol class="sub-feature-grid">{about.map(({title,text},index) => <li><span aria-hidden="true">0{index+1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
-      <ul class="sub-links"><li><a href="/services/">Explore services <SubpageArrow /></a></li><li><a href="/industries/">Explore property types <SubpageArrow /></a></li><li><a href="/contact/">Contact Teedee <SubpageArrow /></a></li></ul>
-    </div></section>
-  )}
+  {slug === 'about' && <AboutCompany />}
   {slug === 'industries' && (
     <section class="sub-section"><div class="wrap"><p class="eyebrow">Illustrative planning scenarios</p><h2>Start with your setting</h2>
       <ul class="sub-feature-grid">{scenarios.map(({title,text,links},index) => <li><span aria-hidden="true">0{index+1}</span><h3>{title}</h3><p>{text}</p><ul class="sub-links">{linksFor(links).map(item => <li><a href={'/services/'+item.id+'/'}>{item.title} <SubpageArrow /></a></li>)}</ul></li>)}</ul>
@@ -91,20 +80,11 @@ const heroAction = slug === 'privacy' || slug === 'services' ? undefined : slug 
   )}
   {slug === 'projects' && (
     <section class="sub-section"><div class="wrap">
-      <article class="sub-concept"><figure><img src="/assets/property.webp" alt="Concept illustration of an enclosed property with entrance gate, camera and rooftop solar panels" width="1536" height="1024" loading="lazy" decoding="async"><figcaption>Illustrative property concept</figcaption></figure><div><p class="eyebrow">Concept demo</p><h2>One property, three systems</h2><p>Switch between surveillance, access and power on the interactive concept. It illustrates how the systems relate to the property and does not show an actual client site.</p><a class="sub-inline" href="/#explore">Open the concept <SubpageArrow /></a></div></article>
+      <article class="sub-concept" data-motion-reveal><figure data-motion-frame><img data-motion-parallax src="/assets/property.webp" alt="Concept illustration of an enclosed property with entrance gate, camera and rooftop solar panels" width="1536" height="1024" loading="lazy" decoding="async"><figcaption>Illustrative property concept</figcaption></figure><div><p class="eyebrow">Concept demo</p><h2>One property, three systems</h2><p>Switch between surveillance, access and power on the interactive concept. It illustrates how the systems relate to the property and does not show an actual client site.</p><a class="sub-inline" href="/#explore">Open the concept <SubpageArrow /></a></div></article>
       <div class="sub-callout"><div><h3>Planning something similar?</h3><p>Tell us what your site needs. The concept is a starting point, not an installation plan.</p></div><a class="button" href={assessment}>Request an assessment <SubpageArrow /></a></div>
     </div></section>
   )}
-  {slug === 'contact' && (
-    <section class="sub-section"><div class="wrap"><p class="eyebrow">Choose how to reach us</p><h2>Start the conversation</h2>
-      <ul class="sub-feature-grid">
-        <li><span aria-hidden="true">01</span><h3>Prepare an assessment enquiry</h3><p>Describe the property and the work. You can review the draft before deciding whether to send it.</p><a class="sub-inline" href={assessment}>Open the enquiry form <SubpageArrow /></a></li>
-        <li><span aria-hidden="true">02</span><h3>Call or use WhatsApp</h3><p>Use the published Teedee number. Only share the details needed for an initial discussion.</p><div class="sub-contact-links"><a class="sub-inline" href={phone}>0806 899 9442 <SubpageArrow /></a><a class="sub-inline" href={whatsapp}>Open WhatsApp <SubpageArrow /></a></div></li>
-        <li><span aria-hidden="true">03</span><h3>Email Teedee</h3><p>Use email for a written introduction. Avoid including passwords, access codes or sensitive documents.</p><a class="sub-inline address" href={talk}>info@teedeeedgeautomations.com <SubpageArrow /></a></li>
-      </ul>
-      <p class="sub-note">Read <a href="/privacy/">how the enquiry form handles your details</a>. An enquiry does not confirm an appointment.</p>
-    </div></section>
-  )}
+  {slug === 'contact' && <ContactPlanner {serviceIndex} />}
   {slug === 'privacy' && (
     <section class="sub-section"><div class="wrap sub-policy"><h2>How it works</h2>{privacy.map(({title,text}) => <section><h3>{title}</h3><p>{text}</p></section>)}<a class="sub-inline" href="/contact/">Contact Teedee <SubpageArrow /></a></div></section>
   )}
@@ -132,9 +112,8 @@ const heroAction = slug === 'privacy' || slug === 'services' ? undefined : slug 
   .sub-directory li+li{border-top:1px solid var(--line)}.sub-directory li a{display:flex;min-height:64px;align-items:center;justify-content:space-between;gap:14px;padding:10px 0}
   .sub-directory li a:hover h3{text-decoration:underline;text-underline-offset:.18em}.sub-directory li h3{font-size:1.2rem}.sub-directory li p{font-size:.9rem;margin-top:3px}
   .sub-concept{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(28px,5vw,64px)}
-  .sub-concept figure{margin:0}.sub-concept img{width:100%}.sub-concept figcaption{font-size:.8rem;color:#53534e;margin-top:8px}.sub-concept p:not(.eyebrow){margin:18px 0 10px}
+  .sub-concept figure{margin:0;overflow:hidden}.sub-concept img{width:100%}.sub-concept figcaption{font-size:.8rem;color:#53534e;margin-top:8px}.sub-concept p:not(.eyebrow){margin:18px 0 10px}
   .sub-contact-links{display:flex;flex-wrap:wrap;gap:0 16px}.address{overflow-wrap:anywhere;display:block;padding:12px 0}
-  .sub-note{max-width:63ch;color:#53534e}.sub-note a{text-decoration:underline;text-underline-offset:.2em}
   .sub-policy{max-width:780px}.sub-policy section{margin-top:30px}.sub-policy section h3{margin-bottom:8px}.sub-policy>.sub-inline{margin-top:20px}
   @media(max-width:820px){.sub-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:620px){.sub-feature-grid,.sub-directory,.sub-concept{grid-template-columns:1fr}.sub-callout{display:grid;justify-content:stretch}.sub-callout .button{justify-self:start}.sub-feature-grid{margin-bottom:30px}.sub-directory{gap:12px}}
