@@ -7,6 +7,7 @@ import functools
 import http.server
 import json
 import pathlib
+import re
 import threading
 from playwright.sync_api import sync_playwright, expect
 
@@ -34,12 +35,13 @@ for (const [type, callback] of [
   ['layout-shift', entries => { for (const e of entries) if (!e.hadRecentInput) window.__qa.cls += e.value; }]
 ]) { try { new PerformanceObserver(l => callback(l.getEntries())).observe({type, buffered:true}); } catch {} }
 for (const ctor of [window.WebGLRenderingContext,window.WebGL2RenderingContext]) {
-  if (ctor && ctor.prototype.drawArrays) {
-    const original = ctor.prototype.drawArrays;
-    ctor.prototype.drawArrays = function(...args) { window.__qa.draws++; return original.apply(this,args); };
+  for (const method of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced']) {
+    const original = ctor?.prototype[method];
+    if (original) ctor.prototype[method] = function(...args) { window.__qa.draws++; return original.apply(this,args); };
   }
 }
 """
+scene_chunk = re.compile(r"/(?:scene|property-scene-three(?:[.-][^/?]+)?)\.js(?:\?|$)")
 widths = [320, 375, 390, 768, 1024, 1440]
 results = []
 checks = 0
@@ -69,7 +71,7 @@ def verify(browser, base, label, enhanced):
         page.wait_for_timeout(250)
         expect(page.locator('.hero-systems [data-system="security"]')).to_have_text(expected)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"horizontal overflow at {width}"
-        assert not any(url.endswith("/scene.js") for url in requests), "3D loaded before explicit interaction"
+        assert not any(scene_chunk.search(url) for url in requests), "3D loaded before explicit interaction"
         page.screenshot(path=str(label_dir / f"{width}-hero.png"), animations="disabled")
         page.locator("#scene-shell").scroll_into_view_if_needed()
         page.screenshot(path=str(label_dir / f"{width}-poster.png"), animations="disabled")
@@ -105,6 +107,9 @@ def verify(browser, base, label, enhanced):
     page.locator("#scene-start").click()
     expect(page.locator("#property-scene")).to_have_attribute("data-rendered", "true", timeout=15000)
     expect(page.locator("#scene-tools")).to_be_visible()
+    if page.locator("#property-scene").get_attribute("data-engine") == "three":
+        expect(page.locator("#property-scene")).to_have_attribute("data-renderer", "three")
+    assert page.evaluate("window.__qa.draws") > 0, "renderer did not submit WebGL draws"
     for system in ("security", "access", "power"):
         page.locator(f'[data-tab="{system}"]').click()
         page.wait_for_timeout(1200)
@@ -195,6 +200,8 @@ def verify(browser, base, label, enhanced):
             expect(page.locator("#scene-context")).to_have_text("Business / Power")
             page.locator("#scene-start").tap()
             expect(page.locator("#property-scene")).to_have_attribute("data-rendered", "true", timeout=15000)
+            if page.locator("#property-scene").get_attribute("data-engine") == "three":
+                expect(page.locator("#property-scene")).to_have_attribute("data-renderer", "three")
             if motion == "reduce":
                 expect(page.locator("#animate-scene")).to_be_disabled()
             page.locator("#rotate-left").tap()
@@ -222,7 +229,7 @@ def verify(browser, base, label, enhanced):
             checked(f"{label}: {width}px touch explorer, {motion} motion, enquiry handoff (not sent)")
 
     page = page_for(browser, 390)
-    page.route("**/scene.js", lambda route: route.abort())
+    page.route(scene_chunk, lambda route: route.abort())
     page.goto(base)
     page.locator("#scene-start").click()
     expect(page.locator("#scene-status")).to_contain_text("could not load")
@@ -230,6 +237,26 @@ def verify(browser, base, label, enhanced):
     expect(page.locator("#scene-start")).to_be_enabled()
     page.close()
     checked(f"{label}: failed 3D import restores fallback")
+    if enhanced:
+        page = page_for(browser, 390)
+        page.add_init_script("""
+          const getContext = HTMLCanvasElement.prototype.getContext;
+          HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+            return /^webgl/.test(type) ? null : getContext.call(this, type, ...args);
+          };
+        """)
+        page.goto(base)
+        page.wait_for_function("document.documentElement.dataset.ready === '1'")
+        page.locator("#scene-start").click()
+        expect(page.locator("#scene-status")).to_contain_text("could not load")
+        expect(page.locator(".scene-poster")).to_be_visible()
+        expect(page.locator("#property-scene")).to_be_hidden()
+        page.locator("#tab-access").click()
+        expect(page.locator("#panel-access")).to_be_visible()
+        page.get_by_role("link", name="Plan an access enquiry").click()
+        expect(page.locator("#service-choice")).to_have_value("access-control-biometrics")
+        page.close()
+        checked(f"{label}: no WebGL keeps the explorer and enquiry usable")
     page = page_for(browser, 390, js=False)
     page.goto(base)
     expect(page.locator(".hero-copy h1")).to_be_visible()

@@ -47,6 +47,7 @@ function renewCanvas() {
   const previous = $('#property-scene');
   const fresh = previous.cloneNode(false);
   fresh.removeAttribute('data-rendered');
+  fresh.removeAttribute('data-renderer');
   fresh.hidden = true;
   previous.replaceWith(fresh);
 }
@@ -65,7 +66,8 @@ async function startScene() {
   $('#scene-status').textContent = ''; $('#scene-start').disabled = true;
   state.loading = true;
   try {
-    const { createPropertyScene } = await import('./scene.js');
+    const useThree = $('#property-scene').dataset.engine === 'three';
+    const { createPropertyScene } = useThree ? await window.loadTeedeePropertyScene() : await import('./scene.js');
     if (generation !== state.generation) return;
     $('#property-scene').hidden = false;
     if (!state.scene) state.scene = createPropertyScene($('#property-scene'), { onError: () => failScene('3D is unavailable on this device. The image and system descriptions remain available.'), reducedMotion: reduced.matches, onManual: stopAuto });

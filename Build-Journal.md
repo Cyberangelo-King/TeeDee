@@ -123,3 +123,6 @@ Run 46582947600 resolved npm dependencies and completed npm ci; astro check foun
 
 ## 3 December 2026 — Hosted architecture preview
 I verified CI run 46583094772 at c72552b: build, browser and astro jobs passed, including visual/semantic parity and compatibility. I checked Netlify directly: preview 6b0e5ac3b4c1a9a10c8eb0dc was canceled at change detection, while production remained 6b0d2a09e14c75ee94670d2f. I added a PR-preview-only Astro build context using the committed lockfile and existing static preflight. Production defaults, security headers and redirects were preserved. Hosted build verification remains pending; no release authorization or complete 3D redesign is claimed.
+
+### 3 December 2026 — Three.js explorer increment
+Built the conceptual home/business diorama for the isolated Astro candidate. Connected the Surveillance, Access and Power tabs to scene highlights, with a sliding gate and a hinged entry door in Access. The new renderer is loaded only on request; the poster, existing assessment flow and production deployment remain independent. Validated the locked Astro build, keyboard/touch controls, failed-import and no-WebGL fallback, and the unsent enquiry preview. See [the execution log](docs/INTELLIGENCE-IN-MOTION.md) for remaining release gates.
