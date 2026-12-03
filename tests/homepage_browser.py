@@ -181,6 +181,46 @@ def verify(browser, base, label, enhanced):
     page.close()
     checked(f"{label}: mobile menu and focus restoration")
 
+    if enhanced:
+        for width, motion in [(390, "reduce"), (412, "no-preference")]:
+            page = browser.new_page(viewport={"width": width, "height": 844},
+                                    is_mobile=True, has_touch=True, reduced_motion=motion)
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.goto(base)
+            page.wait_for_function("document.documentElement.dataset.ready === '1'")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            page.locator('[data-property="Business"]').tap()
+            page.locator('#tab-power').tap()
+            expect(page.locator("#scene-context")).to_have_text("Business / Power")
+            page.locator("#scene-start").tap()
+            expect(page.locator("#property-scene")).to_have_attribute("data-rendered", "true", timeout=15000)
+            if motion == "reduce":
+                expect(page.locator("#animate-scene")).to_be_disabled()
+            page.locator("#rotate-left").tap()
+            page.locator("#static-scene").tap()
+            expect(page.locator(".scene-poster")).to_be_visible()
+            page.get_by_role("link", name="Plan a power enquiry").tap()
+            expect(page.locator("#property-type")).to_have_value("Business")
+            expect(page.locator("#service-choice")).to_have_value("solar-and-inverter")
+            submit = page.get_by_role("button", name="Prepare enquiry")
+            submit.tap()
+            expect(page.locator("#full-name")).to_have_attribute("aria-invalid", "true")
+            for field, value in {
+                "full-name": "Preview QA", "contact-detail": "qa@example.invalid",
+                "property-location": "Test location", "project-details": "Regression test only.",
+            }.items():
+                page.locator("#" + field).fill(value)
+            submit.tap()
+            expect(page.locator("#enquiry-dialog")).to_be_visible()
+            expect(page.locator("#enquiry-preview")).to_contain_text("Solar & inverter systems")
+            assert "wa.me/2348068999442?text=" in page.locator("#send-whatsapp").get_attribute("href")
+            page.get_by_role("button", name="Close enquiry").tap()
+            expect(page.locator("#enquiry-dialog")).to_be_hidden()
+            assert not errors, errors
+            page.close()
+            checked(f"{label}: {width}px touch explorer, {motion} motion, enquiry handoff (not sent)")
+
     page = page_for(browser, 390)
     page.route("**/scene.js", lambda route: route.abort())
     page.goto(base)

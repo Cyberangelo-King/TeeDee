@@ -53,3 +53,9 @@ CI 46525551450 confirmed 27 browser scenario groups and 5 contract tests pass; e
 - Netlify deploy 6b0e5ac3b4c1a9a10c8eb0dc returned state error: canceled during checking build content for changes. GitHub's successful Netlify status was not proof of deployment. Production still points to 6b0d2a09e14c75ee94670d2f.
 - Changed only the PR preview context to build the locked Astro candidate, validate dist and bypass the no-content-change skip. Default production remains site/. New deployment result pending. No DNS, access control, production deploy or main branch change.
 - P0-04/P0-05 and final QA remain open. Do not merge.
+
+## 3 December 2026 — hosted smoke check and touch regression
+- Netlify preview for `33440fc` served the homepage, Services, About, Contact, Privacy and CCTV routes. The homepage response includes `X-Robots-Tag: noindex`, frame protection and MIME-sniffing protection. These checks confirm reachability, not that all service-page content is ready.
+- Hosted Chromium: Business → Power → assessment prefilled the property and service; empty fields produced validation; valid synthetic data opened a review dialog and a WhatsApp draft link. No message was sent. The cloud browser logged `WebGL unavailable`; the static poster and system controls remained usable.
+- Built all 18 Astro pages locally from the locked candidate. Chromium touch emulation at 390 px (reduced motion) and 412 px (standard motion) rendered the canvas with software WebGL, exercised manual rotation and static fallback, and completed the assessment review without sending. Added those touch paths to browser CI. This is not physical-device or Safari coverage.
+- Next build milestone: implement the new Three.js property scene behind explicit activation, keeping the current static fallback and enquiry flow. Production cutover is still out of scope.
