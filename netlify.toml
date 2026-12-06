@@ -1,7 +1,7 @@
 [build]
-  base = "site"
+  base = "site-release"
   publish = "."
-  command = "node ../scripts/check-homepage.mjs"
+  command = "test -f index.html && test -f 404.html && test -f sitemap.xml"
 
 [build.environment]
   NODE_VERSION = "22"

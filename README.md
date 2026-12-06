@@ -1,6 +1,8 @@
-# Current deployed homepage
+# Teedee production website
 
-The Concept C homepage is served from [`site/`](site/). See [homepage documentation](docs/HOMEPAGE.md) for local serving, interactions, QA and Pending page scope. Netlify uses the root `netlify.toml`; the earlier Next.js source below is retained for reference and is not the live build.
+Netlify publishes [site-release/](site-release/) as configured in the root `netlify.toml`. This is the verified static review build with brochure copy updates; styling, scripts and the four approved photo sets are carried over without edits. The previous homepage remains in [site/](site/) for reference. The enquiry planner prepares drafts; it does not submit them. This release is not a CMS handover.
+
+The editable redesign sources remain on `feature/intelligence-in-motion`. For subsequent changes, update the source and regenerate the release; retain the approved media, current canonical URLs and public sitemap.
 
 ---
 
