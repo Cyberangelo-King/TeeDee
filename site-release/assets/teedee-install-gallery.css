@@ -6,3 +6,8 @@
 .td-install-grid img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 @media(max-width:900px){.td-install-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.td-install-grid{grid-template-columns:minmax(0,1fr)}}
+
+.td-install-gallery h3{font-size:clamp(1.2rem,2vw,1.5rem);margin:1.6rem 0 .65rem}
+.td-install-grid figure{aspect-ratio:auto;display:flex;flex-direction:column}
+.td-install-grid img{aspect-ratio:4/3;height:auto;object-fit:cover}
+.td-install-grid figcaption{padding:.7rem .85rem .8rem;color:#f5f8fb;line-height:1.4;font-size:.92rem}

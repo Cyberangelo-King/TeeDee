@@ -133,3 +133,11 @@ The documents distinguish confirmed facts from proposals and pending company dec
 - Validated the XML sitemap against all 18 indexable paths and matching canonical URLs. `lastmod` is updated only on pages with substantive December 7 edits.
 - Prepared production `robots.txt` with the canonical sitemap location. Retained separate crawl exclusion on the review site.
 - Added `ai.txt` as a short reference to official site pages and scope. It is not a ranking or indexing control. Search visibility depends on the public pages being crawlable, useful and current, not on having this file.
+
+## 2026-12-07 — Client final-review corrections
+
+- Replaced the About portrait and professional title with the team-at-work photo and “Solutions to your satisfaction”. No attributed quote was added.
+- Updated nine installation pages from Lagos-only to Nigeria coverage in visible copy and structured data. International installations are considered on request. Training enquiries do not imply a confirmed venue.
+- Named the featured CCTV installation as Ogun State and captioned all nine gallery images, grouped by type of work without guessing clients or locations.
+- Preserved sitemap canonicals, WhatsApp routing, and existing hero interactions. Preview retains separate noindex configuration; production release and main branch were not changed.
+- Pending: client mission selection, additional gallery photos and explicit go-live sign-off.

@@ -9,3 +9,8 @@
 .td-training-flyer img{display:block;width:100%;height:auto}
 .td-training-flyer figcaption{margin:.6rem 0 0;text-align:center;font-size:.86rem}
 .td-training-flyer figcaption a{text-decoration:underline;text-underline-offset:.18em}
+
+.td-coverage{padding-block:clamp(1.6rem,3vw,2.75rem)}
+.td-coverage h2{font-size:clamp(1.2rem,2.5vw,1.65rem);margin:0 0 .45rem}
+.td-coverage p{max-width:65ch;margin:0;line-height:1.6}
+.sub-photo{position:relative}.td-project-location{position:absolute;inset:auto 0 0;padding:.65rem .9rem;background:#0d1b2a;color:#f5f8fb;font-size:.88rem;z-index:2}

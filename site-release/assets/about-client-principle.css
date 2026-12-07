@@ -10,3 +10,8 @@
 .td-client-principle__copy h2{max-width:17ch;color:inherit;font-size:clamp(2rem,4.5vw,3.8rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 1.2rem}
 .td-client-principle__copy>p:last-child{max-width:46ch;color:#d6e1eb;font-size:clamp(1rem,1.4vw,1.16rem);margin:0}
 @media(max-width:700px){.td-client-principle__wrap{grid-template-columns:minmax(0,1fr);gap:1.8rem}.td-client-principle__portrait{max-width:420px}.td-client-principle__copy{grid-row:1}}
+
+.td-client-principle__wrap{grid-template-columns:minmax(0,480px) minmax(0,1fr)}
+.td-client-principle__frame{aspect-ratio:5/4}
+.td-client-principle__portrait img{position:static;display:block;width:100%;height:100%;object-fit:cover;filter:none}
+@media(max-width:700px){.td-client-principle__wrap{grid-template-columns:minmax(0,1fr)}.td-client-principle__portrait{max-width:100%}}
