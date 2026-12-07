@@ -1,8 +1,18 @@
-# Teedee production website
+# Teedee Edge Automations website
 
-Netlify publishes [site-release/](site-release/) as configured in the root `netlify.toml`. This is the verified static review build with brochure copy updates; styling, scripts and the four approved photo sets are carried over without edits. The previous homepage remains in [site/](site/) for reference. The enquiry planner prepares drafts; it does not submit them. This release is not a CMS handover.
+[Build journal](Build-Journal.md) · [Project documentation](docs/README.md)
 
-The editable redesign sources remain on `feature/intelligence-in-motion`. For subsequent changes, update the source and regenerate the release; retain the approved media, current canonical URLs and public sitemap.
+## Release and review
+
+- **Production:** [teedeeedge.com](https://teedeeedge.com/). Netlify publishes the static [site-release/](site-release/) directory using [netlify.toml](netlify.toml) after an approved release.
+- **Review:** This branch tracks the tested December 7 candidate. The separate Netlify review site is excluded from indexing. This branch has not been merged or released to the production domain.
+- **Reference source:** The editable redesign sources remain on `feature/intelligence-in-motion`; the previous homepage remains in [site/](site/). Sync accepted changes back to the editable source before the next regeneration.
+- **Enquiries:** The website prepares a WhatsApp draft but does not send it. Real recipient delivery still needs an approved test.
+- **Handover:** This is a static website review, not a completed CMS or infrastructure handover.
+
+## Run locally
+
+From the repository root, run `python -m http.server 8000 --directory site-release` and open `http://localhost:8000`. Netlify-only headers and routing are not emulated by the Python server.
 
 ---
 
@@ -11,7 +21,7 @@ The editable redesign sources remain on `feature/intelligence-in-motion`. For su
 The public website is the first digital delivery surface for Teedee. The current engagement extends the existing corporate website with a custom Website CMS and the infrastructure, quality and operational controls needed to run it.
 
 **Current documentation baseline:** 24 November 2026  
-**Project status:** Initial requirements and engineering foundation  
+**Historical planning baseline:** Initial requirements and engineering foundation
 **Current scope:** Corporate website + Website CMS  
 **Future roadmap only:** Teedee Ops and Teedee Connect are separate future products and are not included in this engagement.
 
@@ -51,7 +61,7 @@ The existing website repository currently uses:
 - Lucide icons
 - Netlify deployment configuration
 
-The current Next.js configuration uses static export and the Netlify build publishes the generated out directory. This is suitable for the current static website features but is a material design constraint for the custom CMS. The CMS hosting, authentication, data and publication architecture must be proven before implementation. See the [TRD](docs/02-technical/TRD.md) and [Architecture Overview](docs/02-technical/ARCHITECTURE-OVERVIEW.md).
+The historical Next.js configuration uses static export. The current Netlify configuration instead publishes the static release directory documented above. Neither setup by itself delivers an editable CMS. The CMS hosting, authentication, data and publication architecture must be proven before implementation. See the [TRD](docs/02-technical/TRD.md) and [Architecture Overview](docs/02-technical/ARCHITECTURE-OVERVIEW.md).
 
 ## Local development
 

@@ -3,9 +3,9 @@
 **Project:** Teedee Corporate Website and Custom Website CMS  
 **Developer:** Angëlo  
 **Started:** 24 November 2026  
-**Status:** Project foundation / initial documentation  
+**Status:** Review candidate verified; production approval pending
 **Repository:** Cyberangelo-King/TeeDee  
-**Working branch:** docs/initial-project-foundation
+**Current review branch:** review/teedee-services-dec07
 
 This journal records actual work, decisions, discoveries, verification, failures and next steps in chronological order. It is not a planning wishlist. Planned work belongs in the roadmap and master to-do register.
 
@@ -98,3 +98,38 @@ The documents distinguish confirmed facts from proposals and pending company dec
 - Include tests and verification evidence.
 - Keep outstanding work visible.
 - Do not rewrite earlier entries to make the project appear smoother than it was.
+
+---
+
+## 7 December 2026 — Client review, WhatsApp and Lagos service pages
+
+**Release status:** Review only. The current public deployment from `253071a` and its domain settings were not changed. The separate Netlify review site remains excluded from indexing.
+
+### Implemented
+
+- Replaced the non-working email route with the existing Teedee WhatsApp number. The homepage and Contact page point to the same number. The guided form prepares a message but does not send it; the direct phone link remains.
+- Added nine cleared installation photos to the Projects gallery and relevant CCTV and perimeter pages. Added representative photography to the ten service pages without identifying stock imagery as client work. Kept the property explorer described as a model.
+- Made the Home, Business and Industrial controls update the homepage image, copy and assessment selection together. Retained reduced-motion and no-JavaScript fallbacks.
+- Added Engr. Dare Dada’s on-site portrait to About alongside a client-satisfaction statement written in Teedee’s voice. Kept it unattributed pending approval of his exact quote.
+- Placed Teedee’s supplied training and internship flyer on the Training page, with a full-size link, accessible text explaining its topics and a WhatsApp action to confirm dates, venue, fees and requirements.
+- Gave all ten existing service URLs unique Lagos-focused titles, headings, descriptions and social images, plus service-specific answers alongside existing FAQs. Checked the Service, WebPage and BreadcrumbList data against the page copy and canonical URLs. Kept the production-domain sitemap and added no new location pages or unconfirmed training venue claims.
+
+### Verification
+
+- Checked all ten hosted review pages for matching title, H1, meta description, structured data and answer text.
+- Verified the full-size training flyer and its responsive variants are served byte-for-byte.
+- Tested the hosted homepage Business switch and the Contact planner using fictional details. It generated the WhatsApp draft for Teedee with no email option. Nothing was sent.
+- Checked image and service coverage, keyboard and touch input at 320–1440px, reduced motion, scroll-linked motion and the static fallback in Chromium. Physical Safari and real recipient delivery were not verified.
+
+### Before production
+
+1. Collect Mr. Dare’s remaining corrections and approve exact quote wording or leave the About statement unattributed.
+2. Confirm the WhatsApp recipient and run one approved delivery test.
+3. Review and approve the website release separately, then verify production canonicals, robots directives, sitemap, assets and enquiry routing. Do not submit the review sitemap to search engines.
+4. After an approved release, confirm Search Console ownership, submit the production sitemap and inspect priority service URLs. Measure indexing and enquiries before claiming search or AI visibility. CMS, account transfer and final handover remain separate.
+
+### Crawl and release files
+
+- Validated the XML sitemap against all 18 indexable paths and matching canonical URLs. `lastmod` is updated only on pages with substantive December 7 edits.
+- Prepared production `robots.txt` with the canonical sitemap location. Retained separate crawl exclusion on the review site.
+- Added `ai.txt` as a short reference to official site pages and scope. It is not a ranking or indexing control. Search visibility depends on the public pages being crawlable, useful and current, not on having this file.

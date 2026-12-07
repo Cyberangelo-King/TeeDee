@@ -1,0 +1,8 @@
+.td-install-gallery{padding-block:clamp(2.5rem,6vw,5.5rem)}
+.td-install-gallery h2{font-size:clamp(1.85rem,4vw,3rem);line-height:1.12;margin:0 0 .7rem}
+.td-install-gallery>p:not(.eyebrow){max-width:52ch;margin:0 0 1.5rem}
+.td-install-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,1.2rem)}
+.td-install-grid figure{margin:0;aspect-ratio:4/3;border-radius:1rem;overflow:hidden;background:#132131}
+.td-install-grid img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:900px){.td-install-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.td-install-grid{grid-template-columns:minmax(0,1fr)}}

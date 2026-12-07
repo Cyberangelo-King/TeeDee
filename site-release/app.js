@@ -13,16 +13,77 @@ $$('[data-close-menu]').forEach(button => button.addEventListener('click', () =>
 menu.addEventListener('close', () => { menuOpen.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; menuOpen.focus({ preventScroll: true }); });
 window.matchMedia('(min-width:761px)').addEventListener('change', event => { if (event.matches && menu.open) menu.close(); });
 
-function setProperty(property) {
+const arrivalImage = $('.hero-image img');
+const arrivalMobileSource = $('.hero-image source');
+const arrivalHeading = $('#hero-title');
+const arrivalDescription = $('.hero-copy > p');
+const propertyNotice = $('#property-switch-status');
+const arrivalCTA = $('.hero-copy .button');
+const propertyProfiles = Object.freeze({
+  Home: {
+    headline: arrivalHeading.innerHTML, description: arrivalDescription.innerHTML,
+    image: arrivalImage.getAttribute('src'), mobile: arrivalMobileSource.getAttribute('srcset'),
+    alt: arrivalImage.alt, cta: 'Request an assessment', model: 'Home'
+  },
+  Business: {
+    title: ['Security built', 'for business.'],
+    description: 'Plan CCTV, secure entry and reliable networks around how your team works.',
+    image: 'assets/stock/cctv-modern-building-facade.webp',
+    alt: 'Security camera mounted on the exterior of a commercial building.',
+    cta: 'Request a business assessment', model: 'Business'
+  },
+  Industrial: {
+    title: ['Secure your', 'industrial site.'],
+    description: 'Plan perimeter surveillance, controlled access and reliable power around daily operations.',
+    image: 'assets/private-photo-review/security-cameras-mounted-on-pole-960w.webp',
+    alt: 'Outdoor surveillance cameras mounted together on a pole.',
+    cta: 'Request a site assessment', model: 'Business'
+  }
+});
+let propertyTransition;
+let imageChange = 0;
+const motionSafe = () => !reduced.matches;
+function setProperty(property, { announce = true, updateForm = true } = {}) {
+  if (!Object.hasOwn(propertyProfiles, property)) return;
+  const profile = propertyProfiles[property];
+  const changed = property !== state.property;
   state.property = property;
   $$('[data-property]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.property === property)));
-  $('#property-type').value = property;
-  $('#scene-context').textContent = `${property} / ${systemNames[state.system]}`;
-  state.scene?.setProperty(property);
+  if (updateForm) $('#property-type').value = property;
+  $('#scene-context').textContent = property + ' / ' + systemNames[state.system];
+  state.scene?.setProperty(profile.model);
+  if (!changed) return;
+  $('.hero').dataset.currentProperty = property.toLowerCase();
+  if (property === 'Home') {
+    arrivalHeading.innerHTML = profile.headline;
+    arrivalDescription.innerHTML = profile.description;
+  } else {
+    arrivalHeading.replaceChildren(profile.title[0], document.createElement('br'), profile.title[1]);
+    arrivalDescription.textContent = profile.description;
+  }
+  arrivalCTA.textContent = profile.cta;
+  if (announce) propertyNotice.textContent = property + ' selected. The assessment form is set to ' + property.toLowerCase() + '.';
+  propertyTransition?.cancel();
+  if (motionSafe() && typeof arrivalDescription.animate === 'function') {
+    propertyTransition = arrivalDescription.animate([
+      { opacity: .68, transform: 'translateY(4px)' },
+      { opacity: 1, transform: 'none' }
+    ], { duration: 230, easing: 'ease-out' });
+  }
+  // Predecode only the chosen visual, and ignore stale requests after a rapid switch.
+  const request = ++imageChange;
+  const preload = new Image();
+  preload.src = matchMedia('(max-width:760px)').matches ? (profile.mobile || profile.image) : profile.image;
+  preload.decode().then(() => {
+    if (request !== imageChange) return;
+    arrivalMobileSource.srcset = profile.mobile || profile.image;
+    arrivalImage.src = profile.image;
+    arrivalImage.alt = profile.alt;
+  }).catch(() => {});
 }
 $$('[data-property]').forEach(button => button.addEventListener('click', () => setProperty(button.dataset.property)));
-$$('[data-audience]').forEach(link => link.addEventListener('click', () => setProperty(link.dataset.audience)));
-$('#property-type').addEventListener('change', event => { if (['Home','Business'].includes(event.target.value)) setProperty(event.target.value); });
+$$('[data-audience]').forEach(link => link.addEventListener('click', () => setProperty(link.dataset.audience, { announce: false })));
+$('#property-type').addEventListener('change', event => setProperty(event.target.value, { announce: false, updateForm: false }));
 
 function selectSystem(system, focus = false) {
   if (!(system in systemNames)) return;
@@ -71,7 +132,7 @@ async function startScene() {
     if (generation !== state.generation) return;
     $('#property-scene').hidden = false;
     if (!state.scene) state.scene = createPropertyScene($('#property-scene'), { onError: () => failScene('3D is unavailable on this device. The image and system descriptions remain available.'), reducedMotion: reduced.matches, onManual: stopAuto });
-    state.scene.setProperty(state.property); state.scene.setSystem(state.system); state.scene.render(); syncSceneVisibility();
+    state.scene.setProperty(propertyProfiles[state.property].model); state.scene.setSystem(state.system); state.scene.render(); syncSceneVisibility();
     $('.scene-poster').hidden = true; $('#scene-start').hidden = true; $('#scene-tools').hidden = false;
     $('#scene-start').disabled = false; state.loading = false;
     $('#rotate-left').focus({ preventScroll: true });
@@ -93,7 +154,7 @@ $('#static-scene').addEventListener('click', () => {
   state.scene?.dispose(); state.scene = null; state.auto = false; renewCanvas(); updateAuto();
   $('#property-scene').hidden = true; $('.scene-poster').hidden = false; $('#scene-start').hidden = false; $('#scene-tools').hidden = true; $('#scene-start').focus({ preventScroll: true });
 });
-reduced.addEventListener('change', event => { state.scene?.setReducedMotion(event.matches); if (event.matches) stopAuto(); else updateAuto(); });
+reduced.addEventListener('change', event => { if (event.matches) propertyTransition?.cancel(); state.scene?.setReducedMotion(event.matches); if (event.matches) stopAuto(); else updateAuto(); });
 document.addEventListener('visibilitychange', syncSceneVisibility);
 const sceneVisibility = new IntersectionObserver(entries => { state.inView = entries[0].isIntersecting; syncSceneVisibility(); }, { threshold: .05 });
 sceneVisibility.observe($('#scene-shell'));

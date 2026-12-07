@@ -1,0 +1,11 @@
+.td-service-answer{padding:clamp(2rem,5vw,4rem) 0;background:#101c29;color:#ecf4fb}
+.td-service-answer h2,.td-service-answer h3{color:#f6f9fb;margin:0 0 .65rem;line-height:1.18}
+.td-service-answer h2{font-size:clamp(1.5rem,3.4vw,2.5rem);max-width:32ch;letter-spacing:-.025em}
+.td-service-answer h3{font-size:1.2rem;margin-top:1.5rem}
+.td-service-answer p{color:#d4e0eb;max-width:65ch;margin:0;line-height:1.6}
+.td-service-answer p+p{margin-top:1.25rem}
+.td-training-flyer{margin:0 auto;width:min(100%,450px)}
+.td-training-flyer>a{display:block;border-radius:.7rem;overflow:hidden;background:#20262d}
+.td-training-flyer img{display:block;width:100%;height:auto}
+.td-training-flyer figcaption{margin:.6rem 0 0;text-align:center;font-size:.86rem}
+.td-training-flyer figcaption a{text-decoration:underline;text-underline-offset:.18em}

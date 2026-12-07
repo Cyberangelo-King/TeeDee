@@ -24,3 +24,18 @@ dialog{color:var(--ink);background:var(--paper);border:0;padding:0;box-shadow:0 
 /* Keep the longer Surveillance label legible on narrow screens. */
 @media(max-width:760px){.system-tabs{gap:clamp(8px,4vw,24px);justify-content:space-between}.system-tabs button{min-width:0}.hero-systems i{flex-shrink:0}}
 @media(max-width:360px){.hero-systems a{font-size:12px;gap:5px}.system-tabs button{font-size:14px}}
+
+/* Property contexts: reveal controls only after enhancement; keep the assessment link without JS. */
+html:not([data-ready="1"]) .property-switch { display: none; }
+.property-switch { min-width: 340px; }
+.property-switch button { flex: 1 1 0; padding-inline: clamp(10px, 1.6vw, 24px); }
+.property-switch button:focus-visible { outline-offset: -4px; outline-color: #fff; }
+[data-current-property="business"] .hero-image img { object-position: center 44%; }
+[data-current-property="industrial"] .hero-image img { object-position: center 38%; }
+@media (max-width: 760px) {
+  .property-switch { min-width: 0; }
+  .property-switch button { padding-inline: 8px; }
+}
+@media (max-width: 370px) {
+  .property-switch button { font-size: 13px; padding-inline: 5px; }
+}
