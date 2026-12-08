@@ -141,3 +141,7 @@ The documents distinguish confirmed facts from proposals and pending company dec
 - Named the featured CCTV installation as Ogun State and captioned all nine gallery images, grouped by type of work without guessing clients or locations.
 - Preserved sitemap canonicals, WhatsApp routing, and existing hero interactions. Preview retains separate noindex configuration; production release and main branch were not changed.
 - Pending: client mission selection, additional gallery photos and explicit go-live sign-off.
+
+## 2026-12-08 — Approved mission and production candidate
+- Mr. Dare selected “Plan smarter, Install better, Deliver faster”; published wording is the approved About mission heading. Supporting copy remains unchanged.
+- Verified the existing production branch and Netlify project before promotion. The reviewed release tree preserves all 18 public URLs, HTTPS canonicals and sitemap, nine gallery captions, WhatsApp handoff, Nigeria service coverage, the Ogun CCTV example, About team photography and the training page. Review indexing configuration was not copied into production. Test confirmation of WhatsApp inbox receipt is separate from checking the prefilled link; no test message was sent.
