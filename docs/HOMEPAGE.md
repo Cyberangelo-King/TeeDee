@@ -15,7 +15,7 @@ Run `python -m http.server 8770 --directory site` from the repository, then visi
 - Enquiry validation, review, copy/download and WhatsApp draft; direct call and email links.
 - Canonical metadata, Organization and FAQ structured data, homepage-only sitemap, optimized WebP images, local font, response security headers and custom 404.
 - Sixteen secondary routes explicitly show Pending and stay noindex. CMS remains deferred.
-- Footer credit links to https://thewebmaven.netlify.app.
+- Footer credit links to https://thewebmavenhq.com.
 
 ## Enquiry behaviour
 
