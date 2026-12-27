@@ -145,3 +145,9 @@ The documents distinguish confirmed facts from proposals and pending company dec
 ## 2026-12-08 — Approved mission and production candidate
 - Mr. Dare selected “Plan smarter, Install better, Deliver faster”; published wording is the approved About mission heading. Supporting copy remains unchanged.
 - Verified the existing production branch and Netlify project before promotion. The reviewed release tree preserves all 18 public URLs, HTTPS canonicals and sitemap, nine gallery captions, WhatsApp handoff, Nigeria service coverage, the Ogun CCTV example, About team photography and the training page. Review indexing configuration was not copied into production. Test confirmation of WhatsApp inbox receipt is separate from checking the prefilled link; no test message was sent.
+
+## 2026-12-27 — Full-screen logo entrance and post-release repair
+- Reviewed the deployed 18-page site, 404 and enquiry flows. Corrected contrast during motion, static/mobile fallback when an enhancement fails, and added Industrial to the contact planner. Preserved lead flow; no real enquiry submitted.
+- Replaced the initial hero-contained logo animation with a bounded first-paint full-screen opening using the existing logo and compact local voxel data. Removed persistent replay controls. The homepage remains available beneath it; reduced motion, constrained data/connection, late/engaged visits, or unavailable JavaScript bypass the opening.
+- SEO: 404 noindex and accurate homepage/contact sitemap modification dates; retained existing canonical, service schema, robots and published page URLs.
+- Current source of truth and reproducible test instructions: docs/BRAND-MOTION.md. Release requires passing checks on the exact proposed candidate.

@@ -40,16 +40,7 @@ html:not([data-ready="1"]) .property-switch { display: none; }
   .property-switch button { font-size: 13px; padding-inline: 5px; }
 }
 
-/* TeeDee logo construction and restrained circuit language.
-   Decorative canvas lives inside the hero and never blocks navigation. */
-.td-brand-art{position:absolute;z-index:-1;right:clamp(30px,5vw,88px);top:18%;width:clamp(240px,34vw,470px);aspect-ratio:1.62;background:#fff;border:1px solid #e57a2f55;box-shadow:0 12px 48px #0002;border-radius:10px;pointer-events:none;overflow:hidden}
-.td-brand-art canvas{display:block;width:100%;height:100%}
-.hero-copy{position:relative}
-.td-brand-control{position:absolute;z-index:3;left:0;top:calc(100% + 10px);border:1px solid #ffffff66;background:#13191fbd;color:#fff;border-radius:20px;min-height:44px;padding:8px 15px;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.012em}
-.td-brand-control:hover,.td-brand-control:focus-visible{border-color:#e57a2f;background:#17191d}
-@media(max-width:1099px) and (min-width:761px){.td-brand-art{width:clamp(230px,31vw,330px);top:auto;bottom:155px;right:30px}}
-@media(max-width:760px){.td-brand-art{width:min(69vw,300px);right:50%;transform:translateX(50%);top:auto;bottom:150px;border-radius:7px}.td-brand-control{font-size:11px;min-height:44px}}
-@media(max-height:700px) and (max-width:760px){.td-brand-art{width:min(59vw,230px);bottom:150px}}
+/* TeeDee restrained circuit language. */
 @media(prefers-reduced-motion: no-preference){
   .audience-link,.service-row{position:relative;isolation:isolate}
   .audience-link::before,.service-row::before{content:'';position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at var(--td-x,50%) var(--td-y,50%),#e57a2f17,transparent 65%);transition:opacity .24s}
@@ -60,4 +51,20 @@ html:not([data-ready="1"]) .property-switch { display: none; }
   .walk-chapter[data-walk-current] .diagram-icon{animation:td-diagram-trace .85s ease-out both}
   @keyframes td-diagram-trace{from{stroke-dasharray:180;stroke-dashoffset:180}to{stroke-dasharray:180;stroke-dashoffset:0}}
 }
-@media(prefers-reduced-motion:reduce),print{.td-brand-art,.td-brand-control{display:none!important}.audience-link:hover,.service-row:hover{transform:none}.audience-link::after,.service-row::after,.hero::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.audience-link:hover,.service-row:hover{transform:none}.audience-link::after,.service-row::after,.hero::after{animation:none!important;transition:none!important}}
+
+
+/* Post-release accessibility and fail-open safeguards. */
+main [data-motion-reveal]{opacity:1!important} /* keep the reveal translation, not contrast-reducing opacity */
+#assessment-form label span{color:#55554e}
+.td-fallback-nav,.td-app-fallback{display:none}
+html:not([data-ready="1"]) .td-app-fallback{display:block;color:var(--ink);line-height:1.65;padding:14px 0}
+html:not([data-ready="1"]) .td-app-fallback a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+html:not([data-ready="1"]) :is(.mobile-menu-button,.system-tabs,.property-switch,.hero-systems,.service-filters,.scene-start,#assessment-form){display:none!important}
+html:not([data-ready="1"]) .system-panel[hidden]{display:block!important;margin-top:32px}
+@media(max-width:760px){
+  html:not([data-ready="1"]) .td-fallback-nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:12px;font-weight:700}
+  .td-fallback-nav a{min-height:44px;display:inline-flex;align-items:center}
+}
+
+
