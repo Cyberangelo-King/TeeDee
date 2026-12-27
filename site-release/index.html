@@ -18,9 +18,166 @@
   <meta name="twitter:title" content="Teedee Edge Automations | CCTV, Networking, Access &#38; Solar"><meta name="twitter:description" content="Plan CCTV, networking, access control and solar installation for homes, businesses and industrial sites with Teedee Edge Automations.">
   <meta name="twitter:image" content="https://teedeeedge.com/assets/arrival-wide.webp">
   <link rel="canonical" href="https://teedeeedge.com/">
+  <!-- td-entrance:start -->
+<style>
+/* First-paint critical styles for optional, bounded full-screen entrance. */
+#td-brand-entrance{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#fff;color:#17191d;isolation:isolate;overflow:hidden}
+#td-brand-entrance[hidden]{display:none!important}
+#td-brand-entrance canvas{display:block;width:min(94vw,680px);height:auto;aspect-ratio:1.52;pointer-events:none}
+#td-brand-entrance .td-entrance-skip{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;justify-content:center;min-width:105px;min-height:48px;padding:10px 18px;border:1px solid #b32632;border-radius:5px;background:#fff;color:#8e1823;font:700 14px/1.3 system-ui,sans-serif;cursor:pointer}
+#td-brand-entrance .td-entrance-skip:focus-visible{outline:3px solid #b32632;outline-offset:4px}
+#td-brand-entrance .td-entrance-skip:hover{background:#f4f2ed}
+@media(prefers-reduced-motion:reduce),print{#td-brand-entrance{display:none!important}}
+</style>
+<script>
+/*
+ * TeeDee — optional, three-second full-screen logo construction.
+ * Embedded grid below is generated from the exact, existing 420×214 logo.webp.
+ * No network dependency or load gate. On an ordinary connection the entrance
+ * starts during the first paint window; a late/hidden/engaged visitor sees the
+ * normal page instead. The actual hero is always present underneath.
+ */
+(() => {
+  'use strict';
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = navigator.connection;
+  const KEY = 'td-fullscreen-entrance-v2';
+  const MAX_START = 1800;
+  const DURATION = 3000;
+  const GRID_W = 100, GRID_H = 51;
+  const PALETTE = '/////v/////+///8//7+//79/v7+/v39/v78/vz8/Pz8/v35/vnz/vPg+ff0/e3e8+3q++bX+eDQ7uLZ7NbO6Me4z83L77ql4Lan5qSOwbiytaWa75h735aA6YdZ5ntR32xNvZqDxYt0oY6DxnRYl3Vk3lxQzlo64EdE3Dg74TI33icsvldDuTg4iUtKnTAz';
+  const RLE = 'Nv8BEAETARUBGAEdASIBEFn/ARUCHQEmASgBKQIqASsBGVn/ARUEKwMqASsBJlr/ASYBKwYqASgBEFn/ARkBKwcqARVZ/wETASkHKgEoARNZ/wEiASsBKQYqASsBKgEZUf8BDgEUARcBGQEQAf8BFQErASkGKgIVASYBKwEmARRN/wEUARwDHwEcAf8BDgEsASsBKQMqASkBKwEZA/8BGQErASoBFUr/ARQBHgEnASADHwESAf8BHQErAykBKgEpASsBJAX/ARgCKgEVR/8BDgEdAicCIAEfARkBEgH/ARMGKQEqASkBEAb/ARUBKgEpARRF/wETASQCJwEgAScBHgESA/8BLAMvAS0BKwEqASsBFQj/ARgBKwEmRP8BFAMnASABJwEXAv8BEAEWARoBGwMaARsBJQEvAR0K/wEeASsBGUL/ARMBLAQnARUC/wEWARoHFgETARYBGgETCf8BFAEqASgBEEH/ASQEJwEYAv8BGgIWARoBFAEeASYBHwEiARUBJAEhARABGgETCf8BHgErARlA/wEdAS0DJwEdAv8BGgMWARUBHwImASkBFQEXAh8BJQEUASMBEAj/ARcBKwEmP/8BFAEtBCcBEQH/ARMBGgIWARkBJgEVARABGAEdARUCHgEgAR8BLAEnASEI/wETAioBEz7/ASIBLQMnARkC/wEaARQBGgEVASgBDgH/ARACHQEgASoBHgIoAR8BLAEkARAH/wEOASgBKwEVPf8BEwIsAycBEwL/ARoCFgEmARcBFQEUAR0BIgImAigBHgEqAR8BJAEnARoI/wEmASsBGT3/ARkBLQEsAicBJAL/ARADFgEmARUBKQEdASIBGAEXASkBHwEoAR4BKAEgAiQBGwj/ASYBKwEdPf8BIgEtASwCJwEZAv8BEAMWASgBFAEdARUBEAEiAiYBHwEqAR8BKAEgAiQBGwf/ARABKAErAR08/wEOASwBLQMnARgD/wEaAhYBJgEZARQBJgEOARMBFQEXAR8BKgEfASoBHgIkARoH/wEUASoBKwEdPP8BEAIsAycBGAP/ARoBFgEaARcBHQH/ARgBJgIZARwBFwEcAigBHgIkARMH/wEZAisBGTz/ARMBLAQnARgD/wEQARoBFgEaA/8BFQEoAR8CHAEoASkBHAElAR4BGwj/ASYCKgEVPP8BEwEsBCcBGQT/ARoBFgIaAv8BHwEqASYBKAEqAR8BHAEkAR4BJQEQB/8BGAErASoBKAEQPP8BEAEsBCcBHgX/AhoBGAIaASgBKwEoARwBGQEiASQBHQEsARoH/wEQASgBKgErASI+/wEkBScBEgX/ARYBGwEYAiECJAEhAyIBLAEiCP8BJAErASoBKwEVPv8BIgEtBCcBGQb/ARABFgEaARsBIQIiAiQBJwEeAREH/wEdASsBKQErASY//wEVAS0DJwIgAQ8I/wEQARMBJAEgAh8BHgESB/8BIgErASkBKgEpARQ//wEOASwCJwIgAScBHAn/ARcBHwEeAR8BHgESBv8BFAEmASsCKQErARlB/wEZAycDIAEXB/8BEgEfAR4BHwEeARIF/wEUASIBLQErAikBKwEdQv8BEAInAyACHwEXBf8BDAEeAR8CHgESAf8CEAEUARkBJAEtASsDKQErASJE/wEXAScDIAMfARkBDgP/ARcBHwEeAR8BLQIsBS0DKQErAS0BHUb/ARkBJwIgAh8BHgEfAR4BEgH/ARIBHwEeAR8BLQMvBi0BKQErASwBGEj/AR0BJwQfAR4CHwEcAh4BHwEtAy8ILQEdARBK/wEZASADHwIeBB8JLwEtASwBHQETTf8BFwIfAh4BHwEeAR8BHgEkAi4DLwEtASwBJAEhARRR/wESARwCHwEeAR8BHgEPAv8CEAETARA2/wUMAf8FDAH/AwwBDQEMAf8CDAEQA/8CEAEMAhAB/wIQAQwBDwEXARwBHwEeAQ0B/wEQAgwBDgL/AgwBEAT/AwwD/wQMJP8BGgEsASQCLAIkASwCJwEkARkBIgEsAyQBGQEkASwBLQEvASIBDgEjBC8BIgElBC8BFAESAR4BDQEQASwDLwEuASIBLgMvASIB/wEQASIDJAEVARIDJAEnASIBECP/ARABGwIkARsBGgEgASECGwEaARUBIAMbARYBHQEsAxsBLwEdAS0BIwIbARYBGAEvAxsBFgEMARkBDwH/ARgBLwMbARYBHQEsAxsBLAEXAR4BIQIbARoB/wEcASQDGwEQJv8BHgEXAf8BFAEgBP8BGQEcBP8BLAEdAv8BEwEtASIBLAT/ASIBJAT/ARQBDQL/AR0BJAT/ASwBHQL/AQ0BHgEZAR4F/wEeARUC/wEQChkBGA0ZARgGGQEVBv8BEwEnARQB/wEdAR8DDQH/ASQBGQEQARMBDwETAS8BFQL/ARsBLAEiASwBDwIRAf8BLAEdAQ8BEQEQBf8BLAEiAQ8BEwIQAS8BFQL/ARgBHgEdASIB/wEMAQ0B/wETAScBFQENARIBJgIrASYBKgEoASkBKAEmASQBKAIiASkBJgEpASYBKwEmASoBJgEiAigBJAEiASgBJgIoASYBIgEpAQ8F/wETASMC/wEiAS8CJwEsARkBJQMvAS0BIQEbA/8BFgEbASUBLwEtAi8BIQEuBC8BFAP/ARABLgQvASEBGwP/ARYCGwETARUBLAEnARgBFQEvAycCJAEsARYCIgEsASICJAEiAS0BJAEiARkCGAEsARUBIgEsASQBIgEhASQBLQEdAiEBGQEsASEBLAEiBf8BGQEdAf8BEAEgASECGgEWARgBLQEbAhoBFgEiASQD/wEkAR0BLAEhAhoBFgEYAS0DGgEWBP8BFQEtARsCGgEWAhkD/wEcARcBHgEPARABGgEkAR4BGQEkAhoBGwQuASUBLgEjBC4BIwElAi4BJQEuASUBLgElBC4BJQEjAy4BJQEuASMCLgEUBP8BIAEdAf8BFQEnAQwD/wEdASYE/wEsAR0C/wETAS0BIgEtBP8BIgEmCP8BHQEmBP8BHgEZAv8BEQEgARkBHwP/AhwBHgEXA/8BGgEuBCUBIwElAiMBJQ4jARsEIwEbASIBIwEbARYD/wEQASkBFQH/AR0BJwEPAhEB/wEsASIBDwESAhABLQEYAg8BIQEsASIBJgIRAQ8B/wEsAR0BDwESARAF/wEmASIBDwESAQwBDQEnARcBDwENARkBJAEiASQBDQEPARIBLAEZASABFQEPAREB/wEMARUFEgERChIBEQISAREKEgEPBf8BFQEsAQwB/wElAS8CLQEvARsBLgEvAi0BLAEbAi8CLQEsARMBJQEvAi0BLwEbAS4BLwItAS8BEwT/AS4BLwItASQBGgEuAywBJAIWAS4DLAEbARoBLwMsASIB/wEYAv8BEwElASMCGgElARoBEAH/ARABIwEbARoBIwEaASMBGgEWASMB/wEbARoBGwEjARYBJQEWBv8BDQEXARgCEgEYBCEBGAEbBCEBGAQhARUBEgEYBCEBGAEbBCEBFQMSARQBIQQiARgBIQMiARUBEQESARsCIgEhAREBFQEhAyIBIQEUAR0BEQH/ARYBLgElASMBJQH/AhYBEAETAS4BJQEWASUBFgEaASUBFgElARYBLgIjASUBGwElARsH/wIPAhIBEQQNAg8EDQIPAw0BEQESAQ8EDQIPBA0BEQQSAQ8EDQERAQ8DDQERAhIBDwINAQ8BEgERBQ0BEQESAQwB/wETASMDGwEjARoBFgEQARMBJQIjASUBFgIjAf8BIwEWBCMBGgEjARtM/wEQAf8BEwH/ARAC/wEQAv8BEAH/ARAH/wEQAf8BEwb/';
+  const now = () => performance.now();
+  let layer, canvas, context, raf=0, deadline=0, started=0, engaged=false, disposed=false, active=false;
+  let voxels=[], width=1, height=1;
+  const limit=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+  const hash=(n)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+  const lite=()=>innerWidth<=760 || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType||'') || (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=4);
+  const early=()=>!engaged && !disposed && !document.hidden && !motion.matches && !connection?.saveData &&
+    !/^(slow-2g|2g)$/.test(connection?.effectiveType||'') && !location.hash && scrollY<4 &&
+    performance.getEntriesByType('navigation')[0]?.type!=='back_forward' && now()<=MAX_START;
+  function finish() {
+    if(disposed)return;
+    disposed=true;active=false;cancelAnimationFrame(raf);clearTimeout(deadline);
+    layer?.remove();
+    if(canvas){canvas.width=1;canvas.height=1;}
+    voxels=[];layer=canvas=context=undefined;
+    window.removeEventListener('pointerdown',interact,true);
+    window.removeEventListener('touchstart',interact,true);
+    window.removeEventListener('keydown',interact,true);
+    window.removeEventListener('scroll',interact,true);
+    window.removeEventListener('wheel',interact,true);
+    window.removeEventListener('focusin',interact,true);
+    window.removeEventListener('resize',resize);
+    document.removeEventListener('visibilitychange',visibility);
+    window.removeEventListener('pagehide',finish);
+    motion.removeEventListener?.('change',visibility);
+  }
+  function interact(event) {
+    engaged=true;
+    if(event.type==='focusin' && layer?.contains(event.target))return;
+    if(event.type==='keydown' && layer?.contains(event.target) && ['Enter',' ','Tab'].includes(event.key)) {
+      if(event.key==='Tab') finish();
+      return;
+    }
+    if(event.type==='pointerdown'||event.type==='touchstart') {
+      if(layer?.contains(event.target)) return; // explicit button/tap handler
+    }
+    finish();
+  }
+  function visibility(){ if(document.hidden||motion.matches)finish(); }
+  function size(){
+    const rect=canvas.getBoundingClientRect();
+    const dpr=Math.min(devicePixelRatio||1,lite()?1:1.5);
+    width=Math.max(1,rect.width);height=Math.max(1,rect.height);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    context.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function resize(){if(active)size();}
+  function build(){
+    const colors=Uint8Array.from(atob(PALETTE),c=>c.charCodeAt(0));
+    const encoded=Uint8Array.from(atob(RLE),c=>c.charCodeAt(0));
+    const pixels=new Uint8Array(GRID_W*GRID_H);
+    let k=0;
+    for(let i=0;i<encoded.length;i+=2) { pixels.fill(encoded[i+1],k,k+encoded[i]);k+=encoded[i]; }
+    if(k!==pixels.length)throw Error('Logo grid unavailable');
+    const stride=lite()?2:1;
+    const color=(r,g,b)=>`rgb(${r},${g},${b})`;
+    for(let y=0;y<GRID_H;y+=stride) for(let x=0;x<GRID_W;x+=stride){
+      const n=y*GRID_W+x, p=pixels[n];
+      if(p===255)continue; // white background is not a voxel
+      const r=colors[p*3],g=colors[p*3+1],b=colors[p*3+2];
+      const u=(x+stride/2)/GRID_W,v=(y+stride/2)/GRID_H;
+      voxels.push({u,v,stride,delay:limit(v*.56+hash(n)*.22+Math.abs(u-.5)*.34),
+        c:color(r,g,b),hi:color(Math.min(255,r+40),Math.min(255,g+40),Math.min(255,b+40)),
+        sh:color(Math.round(r*.62),Math.round(g*.62),Math.round(b*.62)),
+        ox:(hash(n+31)-.5)*.95,oy:(hash(n+71)-.5)*.95,z:.5+hash(n+19)*.8});
+    }
+  }
+  function face(x1,y1,x2,y2,x3,y3,x4,y4,c){
+    context.fillStyle=c;context.beginPath();context.moveTo(x1,y1);context.lineTo(x2,y2);context.lineTo(x3,y3);context.lineTo(x4,y4);context.closePath();context.fill();
+  }
+  function render(timestamp) {
+    if(!active||document.hidden||motion.matches){finish();return;}
+    const t=limit((timestamp-started)/DURATION);
+    context.clearRect(0,0,width,height);
+    const w=Math.min(width*.80,height*.76*GRID_W/GRID_H),h=w*GRID_H/GRID_W;
+    const left=(width-w)/2,top=(height-h)/2;
+    let exact=0;
+    const original=document.querySelector('.site-header .brand img');
+    if(original?.complete && original.naturalWidth)exact=limit((t-.70)/.15);
+    context.globalAlpha=1-exact;
+    for(const d of voxels){
+      const p=limit((t-d.delay*.27)/.60);
+      if(p<=0)continue;
+      const v=1-(1-p)**3,rem=1-v;
+      const depth=rem*d.z*Math.min(width,height)*.19;
+      const pw=w/GRID_W*d.stride*.94,ph=h/GRID_H*d.stride*.94;
+      const x=left+d.u*w+d.ox*width*.38*rem+depth*.38-pw/2;
+      const y=top+d.v*h+d.oy*height*.38*rem-depth*.72-ph/2;
+      const edge=Math.max(0,Math.min(7,depth*.21)),e=-edge*.62;
+      if(edge>.25){face(x,y,x+edge,y+e,x+pw+edge,y+e,x+pw,y,d.hi);face(x+pw,y,x+pw+edge,y+e,x+pw+edge,y+ph+e,x+pw,y+ph,d.sh);}
+      context.fillStyle=d.c;context.fillRect(x,y,pw+.2,ph+.2);
+    }
+    if(exact>0){context.globalAlpha=exact;context.drawImage(original,left,top,w,h);}
+    context.globalAlpha=1;
+    layer.dataset.phase=t<.26?'aligning':t<.7?'constructing':'resolved';
+    layer.style.opacity=String(1-limit((t-.88)/.12));
+    if(t<1)raf=requestAnimationFrame(render);else finish();
+  }
+  function begin(){
+    if(!early()){finish();return;}
+    if(!document.body){raf=requestAnimationFrame(begin);return;}
+    try {
+      if(sessionStorage.getItem(KEY)){finish();return;}
+      build();
+      if(!voxels.length){finish();return;}
+      // Record only once a capable, early visitor can actually see the intro.
+      sessionStorage.setItem(KEY,'1');
+      layer=document.createElement('div');layer.id='td-brand-entrance';layer.hidden=true;
+      canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');
+      context=canvas.getContext('2d',{alpha:true});if(!context){finish();return;}
+      const skip=document.createElement('button');skip.type='button';skip.className='td-entrance-skip';skip.textContent='Skip intro';
+      skip.addEventListener('click',finish);layer.append(canvas,skip);
+      layer.addEventListener('click',finish); // a tap anywhere dismisses
+      document.body.prepend(layer);layer.hidden=false;
+      size();active=true;started=now();raf=requestAnimationFrame(render);
+      deadline=setTimeout(finish,DURATION+150);
+    } catch {finish();}
+  }
+  // Record input from first parsing, not just after an external script arrives.
+  for(const type of ['pointerdown','touchstart','keydown','scroll','wheel','focusin'])window.addEventListener(type,interact,{capture:true,passive:true});
+  window.addEventListener('resize',resize,{passive:true});
+  document.addEventListener('visibilitychange',visibility);
+  window.addEventListener('pagehide',finish);
+  motion.addEventListener?.('change',visibility);
+  if(early())raf=requestAnimationFrame(begin);else finish();
+})();
+</script>
+<!-- td-entrance:end -->
   <link rel="preload" href="assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css"><link rel="preload" as="image" href="assets/arrival-wide.webp" media="(min-width: 761px)">
-  <script type="module" src="app.js"></script>
+    <script type="module" src="app.js"></script>
   <script type="module" src="brand-motion.js"></script>
   <noscript><style>.system-panel[hidden]{display:block!important;margin-top:32px}.system-tabs,.service-filters,.property-switch,.mobile-menu-button,.scene-start{display:none!important}</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://teedeeedge.com/#organization","name":"Teedee Edge Automations LTD","url":"https://teedeeedge.com/","logo":"https://teedeeedge.com/assets/logo.webp"},{"@type":"WebSite","@id":"https://teedeeedge.com/#website","url":"https://teedeeedge.com/","name":"Teedee Edge Automations","publisher":{"@id":"https://teedeeedge.com/#organization"}}]}</script>
@@ -51,6 +208,7 @@
         <a href="services/" data-astro-cid-3ef6ksr2>Services <svg class="icon" aria-hidden="true" data-astro-cid-3ef6ksr2><use href="#chevron" data-astro-cid-3ef6ksr2></use></svg></a><a href="about/" data-astro-cid-3ef6ksr2>About</a><a href="contact/" data-astro-cid-3ef6ksr2>Contact</a>
         <a class="button" href="#assessment" data-astro-cid-3ef6ksr2>Request an assessment</a>
       </nav>
+      <nav class="td-fallback-nav" aria-label="Basic mobile navigation"><a href="/services/">Services</a><a href="/contact/">Contact</a></nav>
       <button class="icon-button mobile-menu-button" id="menu-open" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-astro-cid-3ef6ksr2><svg class="icon" aria-hidden="true" data-astro-cid-3ef6ksr2><use href="#menu" data-astro-cid-3ef6ksr2></use></svg></button>
     </div>
   </header>
@@ -197,6 +355,7 @@
     <p><a class="text-link" href="/faq/" data-preview-navigation>See all FAQs and service answers <span aria-hidden="true">↗</span></a></p>
     </div></div></section>
 <section class="assessment-section section" id="assessment" aria-labelledby="assessment-title"><div class="wrap assessment-grid"><div><p class="eyebrow">Let's plan your next step</p><h2 id="assessment-title" data-motion-reveal>Tell us about<br>your property.</h2><p>Give the conversation a useful starting point. Prepare your enquiry, then choose how to send it.</p><div class="direct-contact"><a class="text-link" href="tel:+2348068999442">Call 0806 899 9442</a><a class="text-link" href="https://wa.me/2348068999442">Chat on WhatsApp</a></div><p class="privacy-note">Your details stay in this page until you choose how to send them. Nothing is submitted automatically.</p></div>
+      <p class="td-app-fallback" role="status">The guided assessment needs JavaScript. If it is not available, you can call or <a href="https://wa.me/2348068999442">chat on WhatsApp</a>, or <a href="/contact/">open our contact page</a>.</p>
       <form id="assessment-form" novalidate>
         <div class="form-grid"><div class="field"><label for="full-name">Your name <span>(required)</span></label><input id="full-name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-error"><p class="field-error" id="name-error"></p></div><div class="field"><label for="contact-detail">Email or phone <span>(required)</span></label><input id="contact-detail" name="contact" autocomplete="email" maxlength="150" required aria-describedby="contact-error"><p class="field-error" id="contact-error"></p></div></div>
         <div class="form-grid"><div class="field"><label for="property-type">Your property</label><select id="property-type" name="property"><option>Home</option><option>Business</option><option>Industrial</option><option>Estate or shared building</option><option>Other</option></select></div><div class="field"><label for="property-location">Location <span>(required)</span></label><input id="property-location" name="location" autocomplete="address-level2" maxlength="150" required aria-describedby="location-error"><p class="field-error" id="location-error"></p></div></div>

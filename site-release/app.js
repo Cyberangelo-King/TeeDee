@@ -1,3 +1,4 @@
+if (typeof HTMLDialogElement !== 'undefined' && typeof HTMLDialogElement.prototype.showModal === 'function') {
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,7 +45,7 @@ let propertyTransition;
 let imageChange = 0;
 const motionSafe = () => !reduced.matches;
 function setProperty(property, { announce = true, updateForm = true } = {}) {
-  if (!Object.hasOwn(propertyProfiles, property)) return;
+  if (!Object.prototype.hasOwnProperty.call(propertyProfiles, property)) return;
   const profile = propertyProfiles[property];
   const changed = property !== state.property;
   state.property = property;
@@ -156,8 +157,14 @@ $('#static-scene').addEventListener('click', () => {
 });
 reduced.addEventListener('change', event => { if (event.matches) propertyTransition?.cancel(); state.scene?.setReducedMotion(event.matches); if (event.matches) stopAuto(); else updateAuto(); });
 document.addEventListener('visibilitychange', syncSceneVisibility);
-const sceneVisibility = new IntersectionObserver(entries => { state.inView = entries[0].isIntersecting; syncSceneVisibility(); }, { threshold: .05 });
-sceneVisibility.observe($('#scene-shell'));
+if (typeof IntersectionObserver === 'function') {
+  const sceneVisibility = new IntersectionObserver(entries => { state.inView = entries[0].isIntersecting; syncSceneVisibility(); }, { threshold: .05 });
+  sceneVisibility.observe($('#scene-shell'));
+} else {
+  // Older browsers can still use static content and the enquiry form.
+  // The optional model renders only while the document is visible.
+  state.inView = true;
+}
 updateAuto();
 window.addEventListener('pagehide', () => { state.generation++; state.loading = false; $('#scene-start').disabled = false; state.scene?.dispose(); state.scene = null; state.auto = false; renewCanvas(); updateAuto(); $('.scene-poster').hidden = false; $('#scene-start').hidden = false; $('#scene-tools').hidden = true; });
 
@@ -207,3 +214,5 @@ $('#download-enquiry').addEventListener('click', () => { const url = URL.createO
 $('#copyright-year').textContent = new Date().getFullYear();
 $('#assessment-form button[type=submit]').disabled = false;
 document.documentElement.dataset.ready = '1';
+
+}
